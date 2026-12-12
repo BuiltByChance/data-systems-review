@@ -1,0 +1,7 @@
+CREATE TEMPORARY TABLE totals (
+  sku VARCHAR(16) PRIMARY KEY, qty INT NOT NULL
+) ENGINE=InnoDB;
+INSERT INTO totals VALUES ('A',2);
+INSERT INTO totals (sku,qty) VALUES ('A',3)
+  ON DUPLICATE KEY UPDATE qty=qty+VALUES(qty);
+SELECT sku,qty FROM totals;
