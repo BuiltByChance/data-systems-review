@@ -104,6 +104,25 @@ SELECT sku,qty FROM totals;
 
 [InnoDB 锁定读取](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-locking-reads.html)　·　[保存点](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/savepoint.html)　·　[冲突更新与新行别名](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/insert-on-duplicate.html)
 
+## 换个情况，自己判断
+
+在 InnoDB 事务中从 10 扣 2，设保存点 s，再扣 3。执行 ROLLBACK TO SAVEPOINT s 后提交。剩多少？
+
+- **A**　5
+- **B**　8
+- **C**　10
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 保存点处库存已经是 8。回到保存点只撤销它之后的扣减，提交保留第一次扣减。
+
+**如果你选了 A**　这是第二次扣减刚完成的值，还没考虑回到保存点。
+
+**如果你选了 C**　这是回滚整笔未提交事务时的结果，题中指定了中途的保存点。
+
+</details>
+
 ---
 
 **继续动手**　[MySQL 与 MariaDB 先对照事务，再对照写入方言](../practice/02-innodb/README.md)　·　[独立完成一道变式](../practice/02-innodb/README.md#try-d0106)

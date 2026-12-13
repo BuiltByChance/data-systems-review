@@ -56,6 +56,25 @@ print(total)
 
 [TiDB 架构与键范围](https://docs.pingcap.com/tidb/stable/tidb-architecture/)　·　[CockroachDB 的事务层](https://www.cockroachlabs.com/docs/stable/architecture/transaction-layer)
 
+## 换个情况，自己判断
+
+订单与商品分布在不同机器上，程序仍能提交一条 JOIN 查询。可以据此推断什么？
+
+- **A**　只要数据库是分布式的，就不再有事务
+- **B**　写成一条 SQL 就保证只向一台机器读取数据
+- **C**　一条 SQL 仍可能在多个节点执行
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 逻辑上的一张结果表可以由多台机器共同生成。还要看分布方式和执行计划才能评价代价。
+
+**如果你选了 A**　分布式 SQL 的目标之一正是让跨节点操作也能获得相应的事务保证。
+
+**如果你选了 B**　用户看到的语句数与实际参与计算的节点数没有一一对应关系。
+
+</details>
+
 ---
 
 **继续动手**　[TiDB 的两个 UPDATE 都成功，为什么只有一个 COMMIT 成功](../practice/08-tidb/README.md)　·　[独立完成一道变式](../practice/08-tidb/README.md#try-d0301)

@@ -109,6 +109,25 @@ client.close()
 
 [PyMongo 查询](https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/query/find/)　·　[更新文档](https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/update/)　·　[展开数组](https://www.mongodb.com/docs/manual/reference/operator/aggregation/unwind/)
 
+## 换个情况，自己判断
+
+MongoDB 有三张订单，状态依次为已付、待付、已付，金额是 100、200、300。只算已付收入，应怎样使用聚合？
+
+- **A**　只把已付文档数出来，得到 2 就是收入
+- **B**　先匹配已付款订单，再把两张订单金额相加得到 400
+- **C**　先不分状态把金额求和，得到 600 后再找已付
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 筛选后只剩第一和第三张。求和处理这两张的金额，100 加 300 等于 400。
+
+**如果你选了 A**　计数回答有几张小票。金额需要读取并加总对应字段。
+
+**如果你选了 C**　一旦把所有状态合成一个总数，已经丢掉哪些金额属于已付的信息。
+
+</details>
+
 ---
 
 **继续动手**　[MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](../practice/03-mongo/README.md)　·　[独立完成一道变式](../practice/03-mongo/README.md#try-d0203)

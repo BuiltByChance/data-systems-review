@@ -52,6 +52,25 @@ for peak in [30, 3000]:
 
 [DynamoDB 托管能力](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)　·　[分区键选择](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html)　·　[恢复目标](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html)
 
+## 换个情况，自己判断
+
+托管数据库能在节点故障后切换副本。今天误把所有订单金额改成 0，这项能力是否足够恢复改动前的数据？
+
+- **A**　只要切换副本，就总能得到误操作之前的状态
+- **B**　只要是托管产品，任意日期的旧数据都会永久保留
+- **C**　还要核对能恢复到哪些时间点，并验证恢复后的数据
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 副本也可能收到了那次合法执行的错误更新。恢复历史值需要仍有可用的历史记录或备份。
+
+**如果你选了 A**　副本主要帮助继续提供服务，业务上写错的值也可能已复制过去。
+
+**如果你选了 B**　恢复窗口、设置和费用都随具体服务而变。需要按使用的实例确认。
+
+</details>
+
 ---
 
 **继续动手**　[DynamoDB 用复合键取某人某日的订单，逐页读完](../practice/06-dynamodb/README.md)　·　[独立完成一道变式](../practice/06-dynamodb/README.md#try-d0207)

@@ -82,6 +82,25 @@ SQLite 在本例中作为库运行在 Python 进程中。PostgreSQL 和 MySQL �
 
 [Python 的 SQLite 入门](https://docs.python.org/3/library/sqlite3.html#tutorial)　·　[SQLite 适用场景](https://www.sqlite.org/whentouse.html)　·　[SQLite 的类型](https://www.sqlite.org/datatype3.html)
 
+## 换个情况，自己判断
+
+两个 Python 程序先后打开同一路径下的 SQLite 数据库。第一个已经提交订单并正常退出，第二个还能查到。订单存在哪里？
+
+- **A**　保存在编写查询语句的源代码中
+- **B**　存放在这份数据库的持久化文件中
+- **C**　只保存在第一个程序的局部变量里
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 提交的变更能在进程结束后保留。后一个程序通过数据库管理软件读取同一组数据。
+
+**如果你选了 A**　查询语句描述怎样寻找数据，执行一次插入并不会把记录追加进程序源文件。
+
+**如果你选了 C**　进程退出后原来的局部变量已经不存在，不能解释重新打开后还能查到。
+
+</details>
+
 ---
 
 **继续动手**　[PostgreSQL 建一份账，解释销量、收入与库存为什么不同](../practice/01-postgres/README.md)　·　[独立完成一道变式](../practice/01-postgres/README.md#try-d0101)

@@ -93,6 +93,25 @@ SELECT sku,SUM(qty) FROM sales_event GROUP BY sku ORDER BY sku;
 
 [MariaDB 客户端](https://mariadb.com/docs/server/clients-and-utilities/mariadb-client/mariadb-command-line-client)　·　[INSERT ON DUPLICATE KEY UPDATE](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/inserting-loading-data/insert-on-duplicate-key-update)
 
+## 换个情况，自己判断
+
+收银机因网络波动把同一笔销售 s8 发了两次。表中只有商品编号唯一，遇到重复就把数量相加。怎样避免同一销售算两遍？
+
+- **A**　按销售事件号判重，再汇总
+- **B**　把所有数量相同的销售都视为重复
+- **C**　继续只检查商品编号，存在就把数量再加一次
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 一个商品能发生多笔销售。事件编号区分发生了几件事，重复编号还要核对上报内容是否一致。
+
+**如果你选了 B**　两位顾客可能各买 3 件。同数量无法证明是同一笔销售。
+
+**如果你选了 C**　这只能让商品保留一行。同一条消息再来仍会重复累计。
+
+</details>
+
 ---
 
 **继续动手**　[MySQL 与 MariaDB 先对照事务，再对照写入方言](../practice/02-innodb/README.md)　·　[独立完成一道变式](../practice/02-innodb/README.md#try-d0107)

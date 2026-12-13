@@ -67,6 +67,25 @@ print(product["cents"], first["cents"])
 
 [嵌入与引用](https://www.mongodb.com/docs/manual/data-modeling/embedding/)　·　[文档校验](https://www.mongodb.com/docs/manual/core/schema-validation/)
 
+## 换个情况，自己判断
+
+一张订单的明细数量有限，经常整单读取，成交后要保留当时的商品名。哪种设计更贴合这次读取？
+
+- **A**　把明细和成交时名称嵌入订单文档，另存商品编号
+- **B**　把这个用户此后所有订单都装进同一个无限增长的数组
+- **C**　只存商品编号，总用商品目录的最新名称展示旧订单
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 经常一起读取、数量有界的数据可以放在一起。保留当时的名字还能反映历史。
+
+**如果你选了 B**　需求是整张订单一起读。让单个文档按用户终身增长会引入体积与更新问题。
+
+**如果你选了 C**　商品一改名，旧订单的展示也会变化，无法保留题目要求的快照。
+
+</details>
+
 ---
 
 **继续动手**　[MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](../practice/03-mongo/README.md)　·　[独立完成一道变式](../practice/03-mongo/README.md#try-d0202)

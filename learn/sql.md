@@ -97,6 +97,25 @@ CREATE TABLE 定义结构，INSERT INTO 加行，UPDATE 修改，DELETE 删除�
 
 [SQL 的表连接](https://www.postgresql.org/docs/current/tutorial-join.html)　·　[聚合与 HAVING](https://www.postgresql.org/docs/current/tutorial-agg.html)　·　[SQLite SELECT](https://sqlite.org/lang_select.html)
 
+## 换个情况，自己判断
+
+商品表左连接订单表。商品 B 没有订单，其他条件没有排除 B。按商品分组后，COUNT(&#42;) 与 COUNT(订单.id) 在 B 组分别是多少？
+
+- **A**　1 和 0
+- **B**　0 和 0
+- **C**　1 和 1
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 左连接保留一行 B，右侧订单字段为空。前者数结果行，后者只数非空的订单编号。
+
+**如果你选了 B**　没有匹配订单仍然会保留左表的 B，因此这一组里有一行。
+
+**如果你选了 C**　用于保留 B 的那一行没有订单编号，指定列的计数会跳过这个空值。
+
+</details>
+
 ---
 
 **继续动手**　[PostgreSQL 建一份账，解释销量、收入与库存为什么不同](../practice/01-postgres/README.md)　·　[独立完成一道变式](../practice/01-postgres/README.md#try-d0103)

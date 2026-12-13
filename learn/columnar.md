@@ -72,6 +72,25 @@ with TemporaryDirectory() as folder, duckdb.connect() as db:
 
 [Parquet 文件结构](https://parquet.apache.org/docs/file-format/)　·　[DuckDB 的 Parquet 查询与下推](https://duckdb.org/docs/stable/data/parquet/overview.html)
 
+## 换个情况，自己判断
+
+报表只按地区统计金额，商品描述很长且不参加过滤。列式布局有机会省掉哪部分开销？
+
+- **A**　以后按订单号取完整订单也必定只读一列
+- **B**　不读取任何金额就总能算出正确的总收入
+- **C**　跳过未参与计算的商品描述列，只读地区和金额等必要列
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 按列存放允许读取器只选取查询需要的部分。实际节省多少还取决于文件格式和执行方式。
+
+**如果你选了 A**　要还原整张订单需要多个字段。按列存放对不同访问方式的收益不相同。
+
+**如果你选了 B**　没有预计算结果等额外信息时，需要取得相应金额才能求和。
+
+</details>
+
 ---
 
 **继续动手**　[用 DuckDB 读 Parquet，区分列式文件和宽列表](../practice/05-columnar/README.md)　·　[独立完成一道变式](../practice/05-columnar/README.md#try-d0206)

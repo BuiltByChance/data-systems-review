@@ -72,6 +72,25 @@ TiDB 还有悲观事务模式。本实验显式写 `BEGIN OPTIMISTIC`，因此�
 
 [TiDB 整体架构](https://docs.pingcap.com/tidb/stable/tidb-architecture/)　·　[乐观事务](https://docs.pingcap.com/tidb/stable/optimistic-transaction/)　·　[本地 Playground](https://docs.pingcap.com/tidb/stable/tiup-playground/)
 
+## 换个情况，自己判断
+
+TiDB 使用乐观事务，两个连接各自修改同一行。乙看见 UPDATE 影响 1 行，随后提交报告写冲突。怎样向顾客说明乙的结果？
+
+- **A**　乙这次没有提交成功，需要按冲突处理规则重新判断库存
+- **B**　乙一定已经扣货两次，因为有两个连接
+- **C**　影响 1 行就能确认已经买到，提交只是显示日志
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 语句执行阶段可先形成暂时结果。提交还要检查冲突，不能在那之前对外确认订单。
+
+**如果你选了 B**　连接数只说明存在并发参与者。核算应以成功提交的交易为依据。
+
+**如果你选了 C**　乐观模式下提交可能失败。语句影响行数无法替代事务最终结果。
+
+</details>
+
 ---
 
 **继续动手**　[TiDB 的两个 UPDATE 都成功，为什么只有一个 COMMIT 成功](../practice/08-tidb/README.md)　·　[独立完成一道变式](../practice/08-tidb/README.md#try-d0302)

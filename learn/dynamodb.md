@@ -88,6 +88,25 @@ while True:
 
 [表、项目与主键](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html)　·　[分页结束条件](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html)　·　[本地版](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html)
 
+## 换个情况，自己判断
+
+DynamoDB 查询第一批得到金额 2200，响应里还有非空 LastEvaluatedKey。要算当天总额，应怎样处理？
+
+- **A**　保留查询条件，使用返回的续页键继续查到末页再合计
+- **B**　第一批正常返回就说明当天只有 2200
+- **C**　从最初的条件反复发同一个请求，直到两次金额相同
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 一页只表示这次读到的一部分。把键作为下一次查询起点，即使遇到过滤后的空页也要检查续页标记。
+
+**如果你选了 B**　成功状态只说明这次请求完成，后续键提示查询还可能有更多结果。
+
+**如果你选了 C**　没有推进起点，很可能只是一再读取首页，甚至把第一批重复相加。
+
+</details>
+
 ---
 
 **继续动手**　[DynamoDB 用复合键取某人某日的订单，逐页读完](../practice/06-dynamodb/README.md)　·　[独立完成一道变式](../practice/06-dynamodb/README.md#try-d0208)

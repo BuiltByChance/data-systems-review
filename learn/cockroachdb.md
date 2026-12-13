@@ -64,6 +64,25 @@ if result.rowcount != 1:
 
 [事务的隔离与重试](https://www.cockroachlabs.com/docs/stable/transactions)　·　[事务重试错误](https://www.cockroachlabs.com/docs/stable/transaction-retry-error-reference)　·　[Python 与 Psycopg](https://www.cockroachlabs.com/docs/stable/build-a-python-app-with-cockroachdb-psycopg3)
 
+## 换个情况，自己判断
+
+CockroachDB 返回需要重试的 40001，事务原先先查库存，再扣货写单。重试时从哪里开始？
+
+- **A**　只对原来失败的事务反复发送 COMMIT
+- **B**　在新事务中重做读取、判断和写入，并限制重试次数
+- **C**　忽略错误，把上次读到的库存直接显示成购买成功
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 原有读取可能已经过期。重新判断才能决定这一次是否仍应扣货，事务外的通知还要避免重复发送。
+
+**如果你选了 A**　旧事务里的判断已不再可靠。需要按重试协议重新执行受影响的业务逻辑。
+
+**如果你选了 C**　可重试错误并没有证明订单已提交成功。把未完成的结果当成成功会误导用户。
+
+</details>
+
 ---
 
 **继续动手**　[CockroachDB 让第二位借书人重读最后一份库存](../practice/09-cockroach/README.md)　·　[独立完成一道变式](../practice/09-cockroach/README.md#try-d0304)

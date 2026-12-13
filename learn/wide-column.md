@@ -56,6 +56,25 @@ print(ordered[:2])
 
 [Bigtable 的行、列族和单元格](https://docs.cloud.google.com/bigtable/docs/overview)　·　[Cassandra 数据建模](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/intro.html)
 
+## 换个情况，自己判断
+
+宽列表按买家和日期分区，分区内按下单时间从新到旧排列。查 u7 最近两天中最新三单，昨天和今天都可能有单。要考虑哪几步？
+
+- **A**　按两个日期访问对应分区，再根据时间取总共三条
+- **B**　每个分区各返回三条，直接展示全部就是最新三条
+- **C**　永远只访问今天一个分区就足够
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 日期参与分区。只要今天不足三条，就可能需要从昨天补足，最终限制要作用在合并结果上。
+
+**如果你选了 B**　两个分区可能合计有六条。分区内限制并没有限制最后的总条数。
+
+**如果你选了 C**　今天可能只有一条，另外两条在昨天的分区里。
+
+</details>
+
 ---
 
 **继续动手**　[宽列存储先画出查询，再确定 Cassandra 的复合主键](../practice/04-cassandra/README.md)　·　[独立完成一道变式](../practice/04-cassandra/README.md#try-d0204)

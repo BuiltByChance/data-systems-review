@@ -117,6 +117,25 @@ SELECT id FROM ticket WHERE cents >= 1500;
 
 [psql 手册](https://www.postgresql.org/docs/18/app-psql.html)　·　[建立数据库](https://www.postgresql.org/docs/18/sql-createdatabase.html)　·　[看懂执行计划](https://www.postgresql.org/docs/18/using-explain.html)
 
+## 换个情况，自己判断
+
+在只有三行的 PostgreSQL 表上建立金额索引，执行计划仍写 Seq Scan。首先应怎样解释？
+
+- **A**　规划器可能认为直接看完三行成本更低
+- **B**　应该把查询条件删掉，才能让索引开始生效
+- **C**　只要看到了 Seq Scan，就能断定建索引失败
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 索引给了另一种找行的办法。小表、筛选比例和统计信息会影响选择，可结合估算与实际行数判断。
+
+**如果你选了 B**　去掉条件会改变要查询的集合，也很可能需要读取更多行。
+
+**如果你选了 C**　索引存在和本次计划选用它是两个问题，可以分别检查。
+
+</details>
+
 ---
 
 **继续动手**　[PostgreSQL 建一份账，解释销量、收入与库存为什么不同](../practice/01-postgres/README.md)　·　[独立完成一道变式](../practice/01-postgres/README.md#try-d0105)

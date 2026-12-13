@@ -95,6 +95,25 @@ FROM item WHERE sku = 'A';
 
 [事务与保存点](https://www.postgresql.org/docs/18/tutorial-transactions.html)　·　[带写入操作的 WITH](https://www.postgresql.org/docs/18/queries-with.html)　·　[并发与隔离级别](https://www.postgresql.org/docs/18/transaction-iso.html)
 
+## 换个情况，自己判断
+
+同一事务中库存从 5 扣到 3，插入订单时因重复编号失败。明确回滚整个事务后，库存应是多少？
+
+- **A**　3
+- **B**　7
+- **C**　5
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 两个写操作属于同一未提交事务。整体回滚撤销了之前成功执行的扣减。
+
+**如果你选了 A**　单条更新执行成功还没有独立提交。出错时对整个事务回滚会撤销它。
+
+**如果你选了 B**　回滚恢复先前状态，没有在原库存 5 上再额外入库 2 件。
+
+</details>
+
 ---
 
 **继续动手**　[PostgreSQL 建一份账，解释销量、收入与库存为什么不同](../practice/01-postgres/README.md)　·　[独立完成一道变式](../practice/01-postgres/README.md#try-d0104)

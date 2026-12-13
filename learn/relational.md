@@ -100,6 +100,25 @@ C 后面的 None 在 SQL 中对应 NULL，表示没有匹配到订单字段。�
 
 [PostgreSQL 关于主键、外键和检查约束](https://www.postgresql.org/docs/current/ddl-constraints.html)　·　[SQLite 的外键开关与检查](https://www.sqlite.org/foreignkeys.html)
 
+## 换个情况，自己判断
+
+两件 A 昨天以每件 1100 分卖出，今天标价改为 1200 分。怎样让历史订单一直能算出正确的 2200 分？
+
+- **A**　只保留商品名并规定以后不能改价
+- **B**　在订单明细中保留实际成交价和数量
+- **C**　每次打开旧订单都把数量乘以今天的商品标价
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 成交价是当时发生的事实。商品表里的当前标价可以继续独立变化。
+
+**如果你选了 A**　这会牺牲新的业务需求，而且同名商品也难可靠区分。
+
+**如果你选了 C**　这样会算出 2400 分，改动商品资料就改变了旧账。
+
+</details>
+
 ---
 
 **继续动手**　[PostgreSQL 建一份账，解释销量、收入与库存为什么不同](../practice/01-postgres/README.md)　·　[独立完成一道变式](../practice/01-postgres/README.md#try-d0102)

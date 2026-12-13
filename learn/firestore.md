@@ -103,6 +103,25 @@ except HTTPError as error:
 
 [文档数据模型](https://firebase.google.com/docs/firestore/data-model)　·　[提交接口](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.documents/commit)　·　[前置条件](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/Precondition)　·　[事务](https://firebase.google.com/docs/firestore/manage-data/transactions)
 
+## 换个情况，自己判断
+
+Firestore 一次原子提交包含按旧版本扣最后一件库存和新建 o2。别人刚把库存改过，版本条件失败。应当看到什么？
+
+- **A**　系统会无条件绕过旧版本，用 o2 覆盖之前的订单
+- **B**　只跳过库存修改，o2 一定照常创建
+- **C**　本次扣减与 o2 的创建都不生效
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 两项操作放在同一次原子提交里。前置条件未通过时整批都不能生效。
+
+**如果你选了 A**　条件失败需要重新读状态并重新判断。版本检查不会替程序决定可以超卖。
+
+**如果你选了 B**　这会留下没有成功扣货的订单，恰好违反本例用同一批提交实现的约束。
+
+</details>
+
 ---
 
 **继续动手**　[Firestore 在一次原子提交中拦住旧版本写入](../practice/07-firestore/README.md)　·　[独立完成一道变式](../practice/07-firestore/README.md#try-d0209)

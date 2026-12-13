@@ -83,6 +83,25 @@ AND placed >= '2025-01-10T12:00:00Z';
 
 [CQL 建表与主键](https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html)　·　[写入、查询和过滤规则](https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html)
 
+## 换个情况，自己判断
+
+Cassandra 主键为 ((buyer,day),placed,id)。两张单的买家、日期和时间均相同，id 不同。它们会互相覆盖吗？
+
+- **A**　不会，属于同一分区但完整主键不同
+- **B**　不会，因为两个不同的 id 一定被分到不同节点
+- **C**　会，只要属于同一分区就只能保留一张单
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 内层二元组定位分区。placed 和 id 共同区分分区内的行，最后的 id 能区分同一时刻的两单。
+
+**如果你选了 B**　id 是聚簇键的一部分。题中决定分区的 buyer 与 day 完全相同。
+
+**如果你选了 C**　每个分区可以含多行，分区键并非完整行标识。
+
+</details>
+
 ---
 
 **继续动手**　[宽列存储先画出查询，再确定 Cassandra 的复合主键](../practice/04-cassandra/README.md)　·　[独立完成一道变式](../practice/04-cassandra/README.md#try-d0205)
