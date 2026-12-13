@@ -1,6 +1,6 @@
 # 01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-innodb/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-innodb/README.md)
 
 **验收目标**　能建两张约束清晰的表，写保留零销量的聚合查询，使用事务完成带条件的扣减。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-d0101"></a><a id="learn-d0102"></a><a id="learn-d0103"></a>
+
+**先读懂这一步**　[数据库](../../learn/database.md)　·　[关系型数据库](../../learn/relational.md)　·　[结构化查询语言](../../learn/sql.md)
 
 <details>
 <summary>先修回顾与原始资料 · 数据库 / 关系型数据库 / 结构化查询语言</summary>
@@ -111,6 +113,8 @@ A 的两件按 1100 成交，一件按 1200 成交。若拿现价 1200 乘 3，�
 
 <a id="learn-d0105"></a>
 
+**先读懂这一步**　[PostgreSQL](../../learn/postgresql.md)
+
 <details>
 <summary>先修回顾与原始资料 · PostgreSQL</summary>
 
@@ -127,6 +131,8 @@ meta 为 jsonb，提取 channel 时使用 `->>` 获得文本。第二次查询�
 ## 两次扣减只有一次持久生效
 
 <a id="learn-d0104"></a>
+
+**先读懂这一步**　[事务](../../learn/transactions.md)
 
 <details>
 <summary>先修回顾与原始资料 · 事务</summary>
@@ -233,4 +239,4 @@ A 为 2 单、3 件、3400 分，B 为 1 单、1 件、800 分，C 全零。Web 
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-innodb/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-innodb/README.md)

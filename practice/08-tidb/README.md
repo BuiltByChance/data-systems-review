@@ -1,6 +1,6 @@
 # 08　TiDB 的两个 UPDATE 都成功，为什么只有一个 COMMIT 成功
 
-[← 上一章](../07-firestore/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-08)　·　[下一章 →](../09-cockroach/README.md)
+[← 上一章](../07-firestore/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-08)　·　[下一章 →](../09-cockroach/README.md)
 
 **验收目标**　能启动三个组件，指定乐观事务，按时间线复现写冲突，并判断从哪一步开始重试。
 
@@ -17,6 +17,8 @@
 ## 先画出请求走过的三个地方
 
 <a id="learn-d0301"></a><a id="learn-d0302"></a>
+
+**先读懂这一步**　[NewSQL 数据库与分布式 SQL](../../learn/distributed-sql.md)　·　[TiDB](../../learn/tidb.md)
 
 <details>
 <summary>先修回顾与原始资料 · NewSQL 数据库与分布式 SQL / TiDB</summary>
@@ -82,6 +84,8 @@ python conflict.py
 ## 看清哪一步承诺了结果
 
 <a id="learn-d0303"></a>
+
+**先读懂这一步**　[乐观事务](../../learn/optimistic.md)
 
 <details>
 <summary>先修回顾与原始资料 · 乐观事务</summary>
@@ -221,4 +225,4 @@ TiDB 解析执行 SQL，PD 提供集群元信息、调度和时间戳等服务�
 
 ---
 
-[← 上一章](../07-firestore/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-08)　·　[下一章 →](../09-cockroach/README.md)
+[← 上一章](../07-firestore/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-08)　·　[下一章 →](../09-cockroach/README.md)

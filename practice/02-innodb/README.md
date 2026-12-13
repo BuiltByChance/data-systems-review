@@ -1,6 +1,6 @@
 # 02　MySQL 与 MariaDB 先对照事务，再对照写入方言
 
-[← 上一章](../01-postgres/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-mongo/README.md)
+[← 上一章](../01-postgres/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-mongo/README.md)
 
 **验收目标**　扣 2 件、撤销后续 1 件、拒绝超过余量的操作，学会看影响行数并识别两种更新语法。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-d0106"></a><a id="learn-d0107"></a>
+
+**先读懂这一步**　[MySQL 与 InnoDB](../../learn/mysql-innodb.md)　·　[MariaDB](../../learn/mariadb.md)
 
 <details>
 <summary>先修回顾与原始资料 · MySQL 与 InnoDB / MariaDB</summary>
@@ -159,4 +161,4 @@ INSERT INTO order_lock_demo VALUES ('A',5);
 
 ---
 
-[← 上一章](../01-postgres/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-mongo/README.md)
+[← 上一章](../01-postgres/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-mongo/README.md)

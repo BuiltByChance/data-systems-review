@@ -1,6 +1,6 @@
 # 关系型、文档型与分布式数据库 · 自测
 
-[回到专题首页](../README.md)　·　[按词找练习](index.md)
+[从头学](../learn/README.md)　·　[基础语法](../learn/basics/README.md)　·　[回到专题首页](../README.md)　·　[按词找练习](index.md)
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
@@ -15,7 +15,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[数据库（Database）与数据库管理系统（DBMS）](01-postgres/README.md#learn-d0101)**　数据库是一组有组织的数据。数据库管理系统是提供读写、并发控制与恢复等能力的软件，一个实例可以管理多个数据库。
+**[数据库（Database）与数据库管理系统（DBMS）](../learn/database.md)**　数据库是一组有组织的数据。数据库管理系统是提供读写、并发控制与恢复等能力的软件，一个实例可以管理多个数据库。
 
 同一个 PostgreSQL 实例中，开发库和测试库各有一张 `orders` 表。连接开发库插入一行，独立的测试库看不到这行。
 
@@ -30,7 +30,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[关系型数据库（Relational Database）](01-postgres/README.md#learn-d0102)**　关系模型用表表达同一类事实。主键区分记录，外键约束表间的引用，查询时可通过连接把相关记录组合起来。
+**[关系型数据库（Relational Database）](../learn/relational.md)**　关系模型用表表达同一类事实。主键区分记录，外键约束表间的引用，查询时可通过连接把相关记录组合起来。
 
 把 `items.order_id` 声明为非空外键，指向 `orders.id`。如果 99 号订单不存在，直接写入其明细会违反约束。
 
@@ -45,7 +45,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[结构化查询语言（SQL）](01-postgres/README.md#learn-d0103)**　SQL 用声明式语句定义、查询和修改数据。聚合查询先用 `WHERE` 筛原始行，再按 `GROUP BY` 分组，最后用 `HAVING` 筛组。
+**[结构化查询语言（SQL）](../learn/sql.md)**　SQL 用声明式语句定义、查询和修改数据。聚合查询先用 `WHERE` 筛原始行，再按 `GROUP BY` 分组，最后用 `HAVING` 筛组。
 
 要找下过至少两次已支付订单的客户，可以写 `SELECT uid FROM orders WHERE paid = TRUE GROUP BY uid HAVING COUNT(*) >= 2`。
 
@@ -60,7 +60,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[PostgreSQL](01-postgres/README.md#learn-d0105)**　PostgreSQL 在关系表中支持结构化列和 JSON 类型。`jsonb` 保存解析后的结构，既能按路径读取字段，也能为合适的查询建立索引。
+**[PostgreSQL](../learn/postgresql.md)**　PostgreSQL 在关系表中支持结构化列和 JSON 类型。`jsonb` 保存解析后的结构，既能按路径读取字段，也能为合适的查询建立索引。
 
 商品编号放在主键列，变化较多的附加属性放入 `attrs`。条件 `attrs @> '{"color":"red"}'::jsonb` 可筛出包含该键值的商品。
 
@@ -75,7 +75,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[事务（Transaction）](01-postgres/README.md#learn-d0104)**　事务把相关操作划定为一次提交或回滚的工作单元。原子性保证这些更改共同生效或全部放弃，隔离级别决定并发事务之间能看到哪些变化。
+**[事务（Transaction）](../learn/transactions.md)**　事务把相关操作划定为一次提交或回滚的工作单元。原子性保证这些更改共同生效或全部放弃，隔离级别决定并发事务之间能看到哪些变化。
 
 在同一事务中扣两件商品的库存。如果第二件库存不足，应用识别到更新行数为零后执行 `ROLLBACK`，第一件的扣减也会撤销。
 
@@ -94,7 +94,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[MySQL 与 InnoDB](02-innodb/README.md#learn-d0106)**　MySQL 的 InnoDB 引擎支持事务。新连接默认开启自动提交，未显式开启事务时，每条成功的语句各自提交。
+**[MySQL 与 InnoDB](../learn/mysql-innodb.md)**　MySQL 的 InnoDB 引擎支持事务。新连接默认开启自动提交，未显式开启事务时，每条成功的语句各自提交。
 
 同一连接先写订单再写明细。若订单已自动提交，第二条语句失败后再回滚，首条订单仍然存在。
 
@@ -109,7 +109,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[MariaDB](02-innodb/README.md#learn-d0107)**　MariaDB 是源自 MySQL 的关系型数据库。它支持在插入触发主键或唯一键冲突时改为更新已存在的行，这种写法常用于维护汇总表。
+**[MariaDB](../learn/mariadb.md)**　MariaDB 是源自 MySQL 的关系型数据库。它支持在插入触发主键或唯一键冲突时改为更新已存在的行，这种写法常用于维护汇总表。
 
 若 `sku` 唯一，使用 `INSERT INTO hits(sku,n) VALUES ('A',1) ON DUPLICATE KEY UPDATE n=n+1` 两次，原本空表只会有一行，计数为 2。
 
@@ -128,7 +128,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[非关系型数据库（NoSQL）](03-mongo/README.md#learn-d0201)**　NoSQL 泛指采用键值、文档、宽列或图等模型的数据库。选型时先列出常用读写方式，再看数据如何定位、如何更新、哪些操作需要共同提交。
+**[非关系型数据库（NoSQL）](../learn/nosql.md)**　NoSQL 泛指采用键值、文档、宽列或图等模型的数据库。选型时先列出常用读写方式，再看数据如何定位、如何更新、哪些操作需要共同提交。
 
 订单详情按编号整份读取时可以使用文档，短期页面片段可按键缓存，设备读数可按设备和时间组织进宽列表。
 
@@ -143,7 +143,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[文档型数据库（Document Database）](03-mongo/README.md#learn-d0202)**　文档用命名字段组织一条记录，并允许嵌套对象和数组。经常一起读写、数量有上限的信息适合放在同一文档中。
+**[文档型数据库（Document Database）](../learn/document-model.md)**　文档用命名字段组织一条记录，并允许嵌套对象和数组。经常一起读写、数量有上限的信息适合放在同一文档中。
 
 订单可以内嵌下单时的地址快照。用户后续编辑个人地址，也不会直接改动已经发出的订单。
 
@@ -158,7 +158,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[MongoDB](03-mongo/README.md#learn-d0203)**　MongoDB 将 BSON 文档组织在集合中。单次写入对单份文档具有原子性，更新条件也可以用来约束并发修改。
+**[MongoDB](../learn/mongodb.md)**　MongoDB 将 BSON 文档组织在集合中。单次写入对单份文档具有原子性，更新条件也可以用来约束并发修改。
 
 库存仅剩 1 时，两个请求都执行 `updateOne({_id: 7, stock: {$gte: 1}}, {$inc: {stock: -1}})`。没有其他写入时，一个请求命中，另一个匹配零条。
 
@@ -177,7 +177,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[宽列存储（Wide-column Store）](04-cassandra/README.md#learn-d0204)**　宽列模型以行键或分区键组织大量相关记录。Bigtable 一类系统还把列按列族组织，稀疏行只需保存实际有值的单元。
+**[宽列存储（Wide-column Store）](../learn/wide-column.md)**　宽列模型以行键或分区键组织大量相关记录。Bigtable 一类系统还把列按列族组织，稀疏行只需保存实际有值的单元。
 
 监测站每天上报温度，部分站点才有湿度传感器。以站点和日期定位一行，允许湿度单元缺失。
 
@@ -192,7 +192,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Apache Cassandra](04-cassandra/README.md#learn-d0205)**　Cassandra 采用分布式宽列模型，按查询设计表。分区键决定数据的分布，聚簇列控制同一分区内的排序，便于按范围取连续记录。
+**[Apache Cassandra](../learn/cassandra.md)**　Cassandra 采用分布式宽列模型，按查询设计表。分区键决定数据的分布，聚簇列控制同一分区内的排序，便于按范围取连续记录。
 
 用 `PRIMARY KEY ((device, day), ts, seq)` 存传感器记录。给定设备和日期就能按时间段查询，序号区分同一时刻的多次采样。
 
@@ -211,7 +211,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[列式存储（Columnar Storage）](05-columnar/README.md#learn-d0206)**　分析型列式存储把同一列的多个值放在一起。聚合只涉及少数列时，执行器能跳过大量无关字段，减少从磁盘读取的数据。
+**[列式存储（Columnar Storage）](../learn/columnar.md)**　分析型列式存储把同一列的多个值放在一起。聚合只涉及少数列时，执行器能跳过大量无关字段，减少从磁盘读取的数据。
 
 在有 30 个字段的订单表上执行 `SELECT SUM(amount) FROM orders`，按列组织的数据通常只需读取金额列及必要的元数据。
 
@@ -230,7 +230,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[云原生与托管数据库（Cloud-native / Managed Database）](06-dynamodb/README.md#learn-d0207)**　云原生描述系统怎样利用云基础设施扩缩和容错，托管描述服务商承担哪些运维职责。两者可以同时成立，也可独立讨论。
+**[云原生与托管数据库（Cloud-native / Managed Database）](../learn/managed-db.md)**　云原生描述系统怎样利用云基础设施扩缩和容错，托管描述服务商承担哪些运维职责。两者可以同时成立，也可独立讨论。
 
 使用托管的 DynamoDB 时，服务商管理底层服务器并复制数据，开发者仍要决定按什么键分布访问以及如何查询。
 
@@ -245,7 +245,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Amazon DynamoDB](06-dynamodb/README.md#learn-d0208)**　DynamoDB 支持简单主键或由分区键和排序键组成的复合主键。对复合主键表发起 `Query` 时，要指定分区键的等值条件，还可限制排序键范围。
+**[Amazon DynamoDB](../learn/dynamodb.md)**　DynamoDB 支持简单主键或由分区键和排序键组成的复合主键。对复合主键表发起 `Query` 时，要指定分区键的等值条件，还可限制排序键范围。
 
 令分区键为客户编号，排序键为固定格式的日期和订单号。指定客户 A，再用 `begins_with` 匹配日期前缀，就能取该客户当日订单。
 
@@ -264,7 +264,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Google Cloud Firestore](07-firestore/README.md#learn-d0209)**　Firestore 用集合组织文档，文档可包含字段和子集合。子集合中的每条记录有独立路径，适合持续增长的消息等内容。
+**[Google Cloud Firestore](../learn/firestore.md)**　Firestore 用集合组织文档，文档可包含字段和子集合。子集合中的每条记录有独立路径，适合持续增长的消息等内容。
 
 在 `rooms/A/messages/m1` 存一条消息。通过常规文档删除操作移除 `rooms/A` 后，仍可能直接按路径读取这条消息。
 
@@ -283,7 +283,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[NewSQL 数据库与分布式 SQL（Distributed SQL）](08-tidb/README.md#learn-d0301)**　NewSQL 常指兼顾关系型事务与横向扩展的一类数据库。分布式 SQL 系统可以把数据分片到多台机器，通过 SQL 和事务层协调跨分片操作。
+**[NewSQL 数据库与分布式 SQL（Distributed SQL）](../learn/distributed-sql.md)**　NewSQL 常指兼顾关系型事务与横向扩展的一类数据库。分布式 SQL 系统可以把数据分片到多台机器，通过 SQL 和事务层协调跨分片操作。
 
 订单头与明细分在不同节点时，应用仍可在同一事务内提交两组更改。底层负责协调提交与故障恢复。
 
@@ -298,7 +298,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[TiDB](08-tidb/README.md#learn-d0302)**　TiDB 采用计算与存储分离的架构。TiDB Server 解析并执行 SQL，TiKV 存储事务数据，PD 掌握分布信息并参与调度，TiFlash 可为分析查询提供列式副本。
+**[TiDB](../learn/tidb.md)**　TiDB 采用计算与存储分离的架构。TiDB Server 解析并执行 SQL，TiKV 存储事务数据，PD 掌握分布信息并参与调度，TiFlash 可为分析查询提供列式副本。
 
 执行订单查询时，SQL 节点先制订计划，再向持有相应数据的存储节点发出请求，最后汇总并返回结果。
 
@@ -313,7 +313,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[乐观事务（Optimistic Transaction）](08-tidb/README.md#learn-d0303)**　乐观事务允许先执行读写逻辑，再在提交阶段检查冲突。冲突较少时可以降低等待开销，冲突频繁时则可能浪费已经完成的计算。
+**[乐观事务（Optimistic Transaction）](../learn/optimistic.md)**　乐观事务允许先执行读写逻辑，再在提交阶段检查冲突。冲突较少时可以降低等待开销，冲突频繁时则可能浪费已经完成的计算。
 
 两个会话在 TiDB 乐观模式下都改同一个库存值。即使各自的更新语句返回成功，仍有会话可能在提交时收到写冲突错误。
 
@@ -332,7 +332,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[CockroachDB](09-cockroach/README.md#learn-d0304)**　CockroachDB 在分布式键值存储上实现 SQL。使用可串行化隔离时，如果系统无法自行解决冲突，应用可能收到提示重试事务的 `SQLSTATE 40001`。
+**[CockroachDB](../learn/cockroachdb.md)**　CockroachDB 在分布式键值存储上实现 SQL。使用可串行化隔离时，如果系统无法自行解决冲突，应用可能收到提示重试事务的 `SQLSTATE 40001`。
 
 两次预订竞争同一个位置。收到该错误的一方应从新事务开始，重读剩余位置并重新判断能否预订。
 

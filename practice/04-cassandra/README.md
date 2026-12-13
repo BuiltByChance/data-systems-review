@@ -1,6 +1,6 @@
 # 04　宽列存储先画出查询，再确定 Cassandra 的复合主键
 
-[← 上一章](../03-mongo/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-columnar/README.md)
+[← 上一章](../03-mongo/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-columnar/README.md)
 
 **验收目标**　根据「某用户某天最近两单」确定分区键和聚簇列，认识查询方向带来的约束。
 
@@ -14,6 +14,8 @@
 </details>
 
 <a id="learn-d0204"></a><a id="learn-d0205"></a>
+
+**先读懂这一步**　[宽列存储](../../learn/wide-column.md)　·　[Apache Cassandra](../../learn/cassandra.md)
 
 <details>
 <summary>先修回顾与原始资料 · 宽列存储 / Apache Cassandra</summary>
@@ -123,4 +125,4 @@ AND placed >= '2025-01-10T12:00:00Z';
 
 ---
 
-[← 上一章](../03-mongo/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-columnar/README.md)
+[← 上一章](../03-mongo/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-columnar/README.md)

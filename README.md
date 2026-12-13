@@ -1,5 +1,9 @@
 # 关系型、文档型与分布式数据库实战笔记
 
+先在纸上写两条订单。选择如何保存、如何查、哪些错误必须阻止，再去不同数据库里验证。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　数据库和数据库管理系统有什么区别，关掉程序以后数据去哪了](learn/database.md)　·　[全部 20 篇讲解](learn/README.md)
+
 以库存和订单为主线。先用关系库保证一笔交易正确，再把读取问题分别交给文档、宽列、列式文件与托管数据模型。最后用两套分布式 SQL 产品复现并发冲突。每章可独立运行，无需同时安装九套环境。
 
 - 初学 SQL 从 01 和 02 开始。准备本地空库和对应命令行，练习建表、查询和回滚。
@@ -9,6 +13,46 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/data-systems-review/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/data-systems-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **9 章 · 20 个条目 · 20 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同**
+
+[数据库](learn/database.md)　·　[关系型数据库](learn/relational.md)　·　[结构化查询语言](learn/sql.md)　·　[PostgreSQL](learn/postgresql.md)　·　[事务](learn/transactions.md)
+
+**02　MySQL 与 MariaDB 先对照事务，再对照写入方言**
+
+[MySQL 与 InnoDB](learn/mysql-innodb.md)　·　[MariaDB](learn/mariadb.md)
+
+**03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次**
+
+[非关系型数据库](learn/nosql.md)　·　[文档型数据库](learn/document-model.md)　·　[MongoDB](learn/mongodb.md)
+
+**04　宽列存储先画出查询，再确定 Cassandra 的复合主键**
+
+[宽列存储](learn/wide-column.md)　·　[Apache Cassandra](learn/cassandra.md)
+
+**05　用 DuckDB 读 Parquet，区分列式文件和宽列表**
+
+[列式存储](learn/columnar.md)
+
+**06　DynamoDB 用复合键取某人某日的订单，逐页读完**
+
+[云原生与托管数据库](learn/managed-db.md)　·　[Amazon DynamoDB](learn/dynamodb.md)
+
+**07　Firestore 在一次原子提交中拦住旧版本写入**
+
+[Google Cloud Firestore](learn/firestore.md)
+
+**08　TiDB 的两个 UPDATE 都成功，为什么只有一个 COMMIT 成功**
+
+[NewSQL 数据库与分布式 SQL](learn/distributed-sql.md)　·　[TiDB](learn/tidb.md)　·　[乐观事务](learn/optimistic.md)
+
+**09　CockroachDB 让第二位借书人重读最后一份库存**
+
+[CockroachDB](learn/cockroachdb.md)
 
 ## 第一次动手
 

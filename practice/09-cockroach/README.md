@@ -1,6 +1,6 @@
 # 09　CockroachDB 让第二位借书人重读最后一份库存
 
-[← 上一章](../08-tidb/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-09)
+[← 上一章](../08-tidb/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-09)
 
 **验收目标**　能用 PostgreSQL 协议连接 CockroachDB，在应用层正确包裹重试边界，分清事务冲突与业务售罄。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-d0304"></a>
+
+**先读懂这一步**　[CockroachDB](../../learn/cockroachdb.md)
 
 <details>
 <summary>先修回顾与原始资料 · CockroachDB</summary>
@@ -137,4 +139,4 @@ with connect() as a, connect() as b:
 
 ---
 
-[← 上一章](../08-tidb/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-09)
+[← 上一章](../08-tidb/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-09)

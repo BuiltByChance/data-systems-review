@@ -1,6 +1,6 @@
 # 06　DynamoDB 用复合键取某人某日的订单，逐页读完
 
-[← 上一章](../05-columnar/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-firestore/README.md)
+[← 上一章](../05-columnar/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-firestore/README.md)
 
 **验收目标**　从两条读取需求设计分区键和排序键，防止重复单覆盖，正确消费分页游标。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-d0207"></a><a id="learn-d0208"></a>
+
+**先读懂这一步**　[云原生与托管数据库](../../learn/managed-db.md)　·　[Amazon DynamoDB](../../learn/dynamodb.md)
 
 <details>
 <summary>先修回顾与原始资料 · 云原生与托管数据库 / Amazon DynamoDB</summary>
@@ -150,4 +152,4 @@ buyer 等值加排序键前缀，循环把 LastEvaluatedKey 传回 ExclusiveStar
 
 ---
 
-[← 上一章](../05-columnar/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-firestore/README.md)
+[← 上一章](../05-columnar/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-firestore/README.md)

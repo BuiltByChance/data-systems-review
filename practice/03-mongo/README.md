@@ -1,6 +1,6 @@
 # 03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次
 
-[← 上一章](../02-innodb/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-cassandra/README.md)
+[← 上一章](../02-innodb/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-cassandra/README.md)
 
 **验收目标**　按读取方式划分文档边界，写出条件更新和按明细汇总的四阶段管道。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-d0201"></a><a id="learn-d0202"></a><a id="learn-d0203"></a>
+
+**先读懂这一步**　[非关系型数据库](../../learn/nosql.md)　·　[文档型数据库](../../learn/document-model.md)　·　[MongoDB](../../learn/mongodb.md)
 
 <details>
 <summary>先修回顾与原始资料 · 非关系型数据库 / 文档型数据库 / MongoDB</summary>
@@ -154,4 +156,4 @@ if __name__ == "__main__":
 
 ---
 
-[← 上一章](../02-innodb/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-cassandra/README.md)
+[← 上一章](../02-innodb/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-cassandra/README.md)

@@ -1,6 +1,6 @@
 # 07　Firestore 在一次原子提交中拦住旧版本写入
 
-[← 上一章](../06-dynamodb/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)　·　[下一章 →](../08-tidb/README.md)
+[← 上一章](../06-dynamodb/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)　·　[下一章 →](../08-tidb/README.md)
 
 **验收目标**　会构造文档路径、读取 updateTime，并验证一组有前置条件的提交是否部分生效。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-d0209"></a>
+
+**先读懂这一步**　[Google Cloud Firestore](../../learn/firestore.md)
 
 <details>
 <summary>先修回顾与原始资料 · Google Cloud Firestore</summary>
@@ -132,4 +134,4 @@ print("stock=0, first order present, second order missing")
 
 ---
 
-[← 上一章](../06-dynamodb/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)　·　[下一章 →](../08-tidb/README.md)
+[← 上一章](../06-dynamodb/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)　·　[下一章 →](../08-tidb/README.md)

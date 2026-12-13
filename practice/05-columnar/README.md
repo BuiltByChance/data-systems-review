@@ -1,6 +1,6 @@
 # 05　用 DuckDB 读 Parquet，区分列式文件和宽列表
 
-[← 上一章](../04-cassandra/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-dynamodb/README.md)
+[← 上一章](../04-cassandra/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-dynamodb/README.md)
 
 **验收目标**　用查询计划解释分析型扫描可以省去哪些数据，区分按列组织与按分区键查询。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-d0206"></a>
+
+**先读懂这一步**　[列式存储](../../learn/columnar.md)
 
 <details>
 <summary>先修回顾与原始资料 · 列式存储</summary>
@@ -108,4 +110,4 @@ Cassandra 为买家和日期的访问路径布置分区与聚簇键。这里的�
 
 ---
 
-[← 上一章](../04-cassandra/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-dynamodb/README.md)
+[← 上一章](../04-cassandra/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-dynamodb/README.md)
