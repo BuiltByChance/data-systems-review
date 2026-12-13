@@ -6,9 +6,9 @@
 - 经常遇到「要不要换数据库」时，从 03 到 07。先写一条具体查询，再确定文档边界、键或文件布局。06、07 使用官方本地实现，无需云账户。
 - 处理跨请求并发时，将 02、07、08、09 并排运行，记录冲突在哪一步暴露。涉及 Python 的实验建议每章单独建虚拟环境。启动数据库前确认端口空闲，只在隔离本机使用练习配置。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/data-systems-review/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/data-systems-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/data-systems-review/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/data-systems-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**9 章 · 20 个条目 · 20 道分项练习与对应解法 · 1 项综合验收**
+**9 章 · 20 个条目 · 20 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -17,6 +17,12 @@
 准备空白练习库。将连接参数换成自己的本机配置，用本章命令执行 orders.sql。
 
 **通过条件**　商品 C 仍出现在结果中，最终 A 库存为 3，对应 3 笔销售。
+
+## 改错挑战
+
+**[没有网站订单的书去哪儿了](practice/challenge/README.md)**　写一条能保留零销量商品的渠道收入报表，对比手算、测试和数据库结果。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。Python 3.13 与 SQLite。已验证初始实现触发失败，参考实现通过同一套 5 项检查。
 
 ## 用一组订单验证约束、查询、事务重试和数据建模
 
