@@ -6,6 +6,13 @@
 
 **实测**　PostgreSQL 18、psql。核对外键、无销量商品、JSONB 渠道筛选、回滚和提交后的库存
 
+<details>
+<summary>本章文件 · 1 份</summary>
+
+- [orders.sql](orders.sql)
+
+</details>
+
 <a id="learn-d0101"></a><a id="learn-d0102"></a><a id="learn-d0103"></a>
 
 <details>
@@ -13,15 +20,15 @@
 
 **数据库（Database）与数据库管理系统（DBMS）**　数据库是一组有组织的数据。数据库管理系统是提供读写、并发控制与恢复等能力的软件，一个实例可以管理多个数据库。
 
-[AWS](https://aws.amazon.com/what-is/database/)　·　[postgresql.org](https://www.postgresql.org/docs/current/tutorial-concepts.html)
+[AWS](https://aws.amazon.com/what-is/database/)　·　[postgresql.org](https://www.postgresql.org/docs/current/tutorial-concepts.html)　·　[独立练习](#try-d0101)
 
 **关系型数据库（Relational Database）**　关系模型用表表达同一类事实。主键区分记录，外键约束表间的引用，查询时可通过连接把相关记录组合起来。
 
-[postgresql.org · 1](https://www.postgresql.org/docs/current/ddl-constraints.html)　·　[postgresql.org · 2](https://www.postgresql.org/docs/current/tutorial-join.html)
+[postgresql.org · 1](https://www.postgresql.org/docs/current/ddl-constraints.html)　·　[postgresql.org · 2](https://www.postgresql.org/docs/current/tutorial-join.html)　·　[独立练习](#try-d0102)
 
 **结构化查询语言（SQL）**　SQL 用声明式语句定义、查询和修改数据。聚合查询先用 `WHERE` 筛原始行，再按 `GROUP BY` 分组，最后用 `HAVING` 筛组。
 
-[postgresql.org · 1](https://www.postgresql.org/docs/current/tutorial-agg.html)　·　[postgresql.org · 2](https://www.postgresql.org/docs/current/tutorial-join.html)
+[postgresql.org · 1](https://www.postgresql.org/docs/current/tutorial-agg.html)　·　[postgresql.org · 2](https://www.postgresql.org/docs/current/tutorial-join.html)　·　[独立练习](#try-d0103)
 
 </details>
 
@@ -109,7 +116,7 @@ A 的两件按 1100 成交，一件按 1200 成交。若拿现价 1200 乘 3，�
 
 **PostgreSQL**　PostgreSQL 在关系表中支持结构化列和 JSON 类型。`jsonb` 保存解析后的结构，既能按路径读取字段，也能为合适的查询建立索引。
 
-[postgresql.org](https://www.postgresql.org/docs/current/datatype-json.html)
+[postgresql.org](https://www.postgresql.org/docs/current/datatype-json.html)　·　[独立练习](#try-d0105)
 
 </details>
 
@@ -126,7 +133,7 @@ meta 为 jsonb，提取 channel 时使用 `->>` 获得文本。第二次查询�
 
 **事务（Transaction）**　事务把相关操作划定为一次提交或回滚的工作单元。原子性保证这些更改共同生效或全部放弃，隔离级别决定并发事务之间能看到哪些变化。
 
-[postgresql.org · 1](https://www.postgresql.org/docs/current/tutorial-transactions.html)　·　[postgresql.org · 2](https://www.postgresql.org/docs/current/sql-update.html)
+[postgresql.org · 1](https://www.postgresql.org/docs/current/tutorial-transactions.html)　·　[postgresql.org · 2](https://www.postgresql.org/docs/current/sql-update.html)　·　[独立练习](#try-d0104)
 
 </details>
 
@@ -144,6 +151,85 @@ meta 为 jsonb，提取 channel 时使用 `->>` 获得文本。第二次查询�
 </details>
 
 [约束](https://www.postgresql.org/docs/18/ddl-constraints.html) · [聚合](https://www.postgresql.org/docs/18/tutorial-agg.html) · [事务](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [JSONB](https://www.postgresql.org/docs/18/datatype-json.html) · [EXPLAIN](https://www.postgresql.org/docs/18/sql-explain.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0101"></a>
+
+### 数据库（Database）与数据库管理系统（DBMS）
+
+把商品现价、订单成交价和可用库存放进两张表。下次涨价后能否重算上个月收入？
+
+<details>
+<summary>核对做法与结果</summary>
+
+商品表保存当前价格和库存，订单行保存成交单价与数量。修改现价后再算历史收入，应使用成交价快照。为金额标明分，避免浮点舍入和元分混算。
+
+[回看讲解](#learn-d0101)
+
+</details>
+
+<a id="try-d0102"></a>
+
+### 关系型数据库（Relational Database）
+
+在独立事务中各尝试一条不存在的商品引用、重复订单编号和负数量。
+
+<details>
+<summary>核对做法与结果</summary>
+
+外键、主键和 CHECK 各拒绝一种错误。记录失败后回滚再进行下一次测试。约束负责合法性，LEFT JOIN 负责让没有订单的产品也出现在报表中。
+
+[回看讲解](#learn-d0102)
+
+</details>
+
+<a id="try-d0103"></a>
+
+### 结构化查询语言（SQL）
+
+对初始三笔销售手算每个商品的订单数、件数和收入，再只统计 Web 订单。
+
+<details>
+<summary>核对做法与结果</summary>
+
+A 为 2 单、3 件、3400 分，B 为 1 单、1 件、800 分，C 全零。Web 订单数依次 1、1、0。把渠道条件放在 LEFT JOIN 的 ON 内，用 count(s.id) 避免空行计数。
+
+[回看讲解](#learn-d0103)
+
+</details>
+
+<a id="try-d0105"></a>
+
+### PostgreSQL
+
+对 PostgreSQL 临时表建索引并 ANALYZE，查询商品 A。小表仍使用顺序扫描是否有错？
+
+<details>
+<summary>核对做法与结果</summary>
+
+在同一连接中用 EXPLAIN (ANALYZE, BUFFERS) 看估计与实际行数、过滤行数和页访问。少量数据顺序扫描可能更便宜。增加可控样本并改变选择率后再比较计划。
+
+[回看讲解](#learn-d0105)
+
+</details>
+
+<a id="try-d0104"></a>
+
+### 事务（Transaction）
+
+库存从 5 开始，第一轮扣 2 并插单后回滚，第二轮用带条件的 CTE 重做再提交。
+
+<details>
+<summary>核对做法与结果</summary>
+
+第一轮事务内看到 3，回滚后恢复 5 且无新订单。第二轮 RETURNING 将成功更新的行传给 INSERT，最终为 3，A 共三单。没有更新的行不应生成订单。
+
+[回看讲解](#learn-d0104)
+
+</details>
 
 ---
 

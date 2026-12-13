@@ -6,6 +6,14 @@
 
 **部分实测**　Google Cloud Firestore 本地模拟器和 REST。验证前置条件失败、第二笔订单不存在及库存结果。未连接真实云项目
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [commit.py](commit.py)
+- [firebase.json](firebase.json)
+
+</details>
+
 <a id="learn-d0209"></a>
 
 <details>
@@ -13,7 +21,7 @@
 
 **Google Cloud Firestore**　Firestore 用集合组织文档，文档可包含字段和子集合。子集合中的每条记录有独立路径，适合持续增长的消息等内容。
 
-[firebase.google.com](https://firebase.google.com/docs/firestore/data-model)
+[firebase.google.com](https://firebase.google.com/docs/firestore/data-model)　·　[独立练习](#try-d0209)
 
 </details>
 
@@ -88,7 +96,7 @@ print("stock=0, first order present, second order missing")
 2. 第一个客户端提交两项写入。库存从 1 改为 0，条件是当前版本仍等于旧版本。订单 o1 要求尚未存在。这两个写入以一次 commit 发送。
 3. 第二个客户端仍使用同一旧版本尝试写 o2。即使它也打算把数量写成 0，版本已经变了，提交应失败。检查错误类别，再 GET 确认 o2 为 404。这一步才证明没有留下第二张订单。
 
-示例刻意让库存文档只有一个字段。无更新掩码的 update 可能替换其他字段；扩展到多字段时需用合适的 updateMask。这里是手写前置条件的原子提交。SDK 的读写事务还可能因并发变化而重新执行回调，回调内避免向外部重复发送不可撤销的动作。
+示例刻意让库存文档只有一个字段。无更新掩码的 update 可能替换其他字段。扩展到多字段时需用合适的 updateMask。这里是手写前置条件的原子提交。SDK 的读写事务还可能因并发变化而重新执行回调，回调内避免向外部重复发送不可撤销的动作。
 
 ## 改写题
 
@@ -102,6 +110,25 @@ print("stock=0, first order present, second order missing")
 </details>
 
 [连接模拟器](https://firebase.google.com/docs/emulator-suite/connect_firestore) · [文档模型](https://firebase.google.com/docs/firestore/data-model) · [commit](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.documents/commit) · [前置条件](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/Precondition) · [SDK 事务](https://firebase.google.com/docs/firestore/manage-data/transactions)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0209"></a>
+
+### Google Cloud Firestore
+
+用 Firestore 的旧 updateTime 再提交一次包含库存与第二张订单的写入。分别读回两处。
+
+<details>
+<summary>核对做法与结果</summary>
+
+路径交替经过集合与文档。首轮用版本前置条件成功后，复用旧版本的整组原子提交应失败。核实库存未再次减少且第二张订单不存在。不能只看第一份文档。
+
+[回看讲解](#learn-d0209)
+
+</details>
 
 ---
 

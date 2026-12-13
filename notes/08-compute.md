@@ -8,6 +8,8 @@
 
 ## Apache Spark
 
+**实战讲解**　[15.04　Spark 用两份分区计算用户特征并复用中间结果](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#learn-d0801)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#try-d0801)
+
 Spark 是分布式计算引擎。应用可把数据分区交给多个执行进程处理，并用转换和行动操作组织计算，在重复使用同一批结果时选择持久化。
 
 **例子**　对同一批清洗后的访问记录，先统计总量，再按页面聚合。若两次计算都要用到清洗结果，可持久化这份中间数据来减少重算。
@@ -21,6 +23,8 @@ Spark 是分布式计算引擎。应用可把数据分区交给多个执行进�
 <a id="term-02"></a>
 
 ## 弹性分布式数据集（RDD）
+
+**实战讲解**　[15.04　Spark 用两份分区计算用户特征并复用中间结果](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#learn-d0802)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#try-d0802)
 
 RDD 是 Spark 中按分区组织、可并行处理的容错数据集合。转换操作惰性记录计算关系，行动操作才触发所需计算，丢失的分区可通过依赖关系重新计算。
 
@@ -36,6 +40,8 @@ RDD 是 Spark 中按分区组织、可并行处理的容错数据集合。转换
 
 ## 张量（Tensor）
 
+**实战讲解**　[15.05　TensorFlow 从三个用户的特征学回已知公式](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#learn-d0803)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#try-d0803)
+
 稠密张量是同一种数据类型的多维数组。秩表示轴的数量，形状列出各轴的长度。输入约定明确了每个轴表达的业务含义。
 
 **例子**　把两名用户的三个浮点特征排成两行三列，得到形状为 `[2, 3]` 的二阶张量。转置后形状为 `[3, 2]`，元素总数仍为 6。
@@ -49,6 +55,8 @@ RDD 是 Spark 中按分区组织、可并行处理的容错数据集合。转换
 <a id="term-04"></a>
 
 ## TensorFlow
+
+**实战讲解**　[15.05　TensorFlow 从三个用户的特征学回已知公式](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#learn-d0804)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#try-d0804)
 
 TensorFlow 支持张量计算与自动微分。训练时用 `tf.GradientTape` 记录涉及被跟踪变量的计算，随后求出损失对各变量的梯度，优化器再据此更新参数。
 

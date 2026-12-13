@@ -6,6 +6,14 @@
 
 **部分实测**　DynamoDB Local 与 boto3，验证条件写入和分页 Query。未访问 AWS 账户，托管容量与费用不在本地验证范围
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [local.py](local.py)
+- [requirements.txt](requirements.txt)
+
+</details>
+
 <a id="learn-d0207"></a><a id="learn-d0208"></a>
 
 <details>
@@ -13,15 +21,15 @@
 
 **云原生与托管数据库（Cloud-native / Managed Database）**　云原生描述系统怎样利用云基础设施扩缩和容错，托管描述服务商承担哪些运维职责。两者可以同时成立，也可独立讨论。
 
-[AWS 文档 · 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)　·　[AWS 文档 · 2](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html)
+[AWS 文档 · 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)　·　[AWS 文档 · 2](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html)　·　[独立练习](#try-d0207)
 
 **Amazon DynamoDB**　DynamoDB 支持简单主键或由分区键和排序键组成的复合主键。对复合主键表发起 `Query` 时，要指定分区键的等值条件，还可限制排序键范围。
 
-[AWS 文档 · 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html)　·　[AWS 文档 · 2](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html)
+[AWS 文档 · 1](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html)　·　[AWS 文档 · 2](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html)　·　[独立练习](#try-d0208)
 
 </details>
 
-先列出两个操作。用买家和完整订单键查一单；按同一个买家与日期前缀列出当天订单。托管服务可以负责底层部署与扩缩容等工作，应用仍要决定数据布局、访问边界、热点、读一致性、备份恢复和费用预算。先在本机验证数据契约。
+先列出两个操作。用买家和完整订单键查一单。按同一个买家与日期前缀列出当天订单。托管服务可以负责底层部署与扩缩容等工作，应用仍要决定数据布局、访问边界、热点、读一致性、备份恢复和费用预算。先在本机验证数据契约。
 
 ## 启动隔离练习
 
@@ -105,6 +113,40 @@ print(table.name, amounts, sum(amounts))
 </details>
 
 [条件表达式](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [查询分页](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html) · [boto3 Query](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb/table/query.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0207"></a>
+
+### 云原生与托管数据库（Cloud-native / Managed Database）
+
+把本地托管数据库模拟实验迁到设计评审，列出哪些证据可复用，哪些要重新测。
+
+<details>
+<summary>核对做法与结果</summary>
+
+复用键结构、条件写、分页和重复提交断言。真实账户的身份权限、区域、延迟、容量、限流、备份恢复和费用必须在目标环境另验。模拟器的本地吞吐不能用于生产估算。
+
+[回看讲解](#learn-d0207)
+
+</details>
+
+<a id="try-d0208"></a>
+
+### Amazon DynamoDB
+
+DynamoDB 每页只取一条，列出 u7 在 2025-01-10 的金额，并证明同键重试未覆盖第一单。
+
+<details>
+<summary>核对做法与结果</summary>
+
+buyer 等值加排序键前缀，循环把 LastEvaluatedKey 传回 ExclusiveStartKey，直到没有游标。获得 2200 与 1200，共 3400。重复 put 的条件校验失败，原值不变。
+
+[回看讲解](#learn-d0208)
+
+</details>
 
 ---
 

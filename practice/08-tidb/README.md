@@ -6,6 +6,14 @@
 
 **实测**　TiDB、PD、TiKV 8.5.8 各一个真实进程。两个独立连接触发写冲突 9007，整笔重做后验证库存守恒。未做跨机容灾测试
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [conflict.py](conflict.py)
+- [requirements.txt](requirements.txt)
+
+</details>
+
 ## 先画出请求走过的三个地方
 
 <a id="learn-d0301"></a><a id="learn-d0302"></a>
@@ -15,11 +23,11 @@
 
 **NewSQL 数据库与分布式 SQL（Distributed SQL）**　NewSQL 常指兼顾关系型事务与横向扩展的一类数据库。分布式 SQL 系统可以把数据分片到多台机器，通过 SQL 和事务层协调跨分片操作。
 
-[Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/relational-vs-nosql-data)　·　[cockroachlabs.com](https://www.cockroachlabs.com/docs/stable/architecture/transaction-layer)
+[Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/relational-vs-nosql-data)　·　[cockroachlabs.com](https://www.cockroachlabs.com/docs/stable/architecture/transaction-layer)　·　[独立练习](#try-d0301)
 
 **TiDB**　TiDB 采用计算与存储分离的架构。TiDB Server 解析并执行 SQL，TiKV 存储事务数据，PD 掌握分布信息并参与调度，TiFlash 可为分析查询提供列式副本。
 
-[docs.pingcap.com](https://docs.pingcap.com/tidb/stable/tidb-architecture/)
+[docs.pingcap.com](https://docs.pingcap.com/tidb/stable/tidb-architecture/)　·　[独立练习](#try-d0302)
 
 </details>
 
@@ -80,7 +88,7 @@ python conflict.py
 
 **乐观事务（Optimistic Transaction）**　乐观事务允许先执行读写逻辑，再在提交阶段检查冲突。冲突较少时可以降低等待开销，冲突频繁时则可能浪费已经完成的计算。
 
-[docs.pingcap.com](https://docs.pingcap.com/tidb/stable/optimistic-transaction/)
+[docs.pingcap.com](https://docs.pingcap.com/tidb/stable/optimistic-transaction/)　·　[独立练习](#try-d0303)
 
 </details>
 
@@ -161,6 +169,55 @@ with closing(connect()) as a, closing(connect()) as b:
 </details>
 
 [乐观事务](https://docs.pingcap.com/tidb/stable/optimistic-transaction/) · [PD 参数](https://docs.pingcap.com/tidb/stable/command-line-flags-for-pd-configuration/) · [TiKV 参数](https://docs.pingcap.com/tidb/stable/command-line-flags-for-tikv-configuration/) · [TiDB 参数](https://docs.pingcap.com/tidb/stable/command-line-flags-for-tidb-configuration/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0301"></a>
+
+### NewSQL 数据库与分布式 SQL（Distributed SQL）
+
+把一个分布式 SQL 请求拆成协议入口、数据副本与事务协调。SQL 写法相似能否省略失败处理？
+
+<details>
+<summary>核对做法与结果</summary>
+
+记录一次请求经历的组件与可能的冲突。协议兼容不等同于隔离、错误码和重试行为相同。为并发冲突、提交结果不明确、业务库存不足分别定义处理策略。
+
+[回看讲解](#learn-d0301)
+
+</details>
+
+<a id="try-d0302"></a>
+
+### TiDB
+
+在单机 TiDB 练习里写出三个进程的分工，再从日志找出哪一次提交失败。
+
+<details>
+<summary>核对做法与结果</summary>
+
+TiDB 解析执行 SQL，PD 提供集群元信息、调度和时间戳等服务，TiKV 保存数据。核对本例乐观模式下的 9007 冲突、重试后的库存和成功次数。单机三进程不能证明多节点容灾。
+
+[回看讲解](#learn-d0302)
+
+</details>
+
+<a id="try-d0303"></a>
+
+### 乐观事务（Optimistic Transaction）
+
+让两个乐观事务从同一版本读到库存 2，各扣 1。失败者重试时从哪里重新开始？
+
+<details>
+<summary>核对做法与结果</summary>
+
+都能在提交前完成本地计算。第一笔提交后为 1，另一笔写冲突后须新开事务重新读、重判、重写，最终为 0。不能把旧的计算结果重复覆盖到数据库。
+
+[回看讲解](#learn-d0303)
+
+</details>
 
 ---
 

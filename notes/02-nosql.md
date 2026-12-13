@@ -8,6 +8,8 @@
 
 ## 非关系型数据库（NoSQL）
 
+**实战讲解**　[12.03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#learn-d0201)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#try-d0201)
+
 NoSQL 泛指采用键值、文档、宽列或图等模型的数据库。选型时先列出常用读写方式，再看数据如何定位、如何更新、哪些操作需要共同提交。
 
 **例子**　订单详情按编号整份读取时可以使用文档，短期页面片段可按键缓存，设备读数可按设备和时间组织进宽列表。
@@ -21,6 +23,8 @@ NoSQL 泛指采用键值、文档、宽列或图等模型的数据库。选型�
 <a id="term-02"></a>
 
 ## 文档型数据库（Document Database）
+
+**实战讲解**　[12.03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#learn-d0202)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#try-d0202)
 
 文档用命名字段组织一条记录，并允许嵌套对象和数组。经常一起读写、数量有上限的信息适合放在同一文档中。
 
@@ -36,6 +40,8 @@ NoSQL 泛指采用键值、文档、宽列或图等模型的数据库。选型�
 
 ## MongoDB
 
+**实战讲解**　[12.03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#learn-d0203)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#try-d0203)
+
 MongoDB 将 BSON 文档组织在集合中。单次写入对单份文档具有原子性，更新条件也可以用来约束并发修改。
 
 **例子**　库存仅剩 1 时，两个请求都执行 `updateOne({_id: 7, stock: {$gte: 1}}, {$inc: {stock: -1}})`。没有其他写入时，一个请求命中，另一个匹配零条。
@@ -49,6 +55,8 @@ MongoDB 将 BSON 文档组织在集合中。单次写入对单份文档具有原
 <a id="term-04"></a>
 
 ## 宽列存储（Wide-column Store）
+
+**实战讲解**　[12.04　宽列存储先画出查询，再确定 Cassandra 的复合主键](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#learn-d0204)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#try-d0204)
 
 宽列模型以行键或分区键组织大量相关记录。Bigtable 一类系统还把列按列族组织，稀疏行只需保存实际有值的单元。
 
@@ -64,6 +72,8 @@ MongoDB 将 BSON 文档组织在集合中。单次写入对单份文档具有原
 
 ## Apache Cassandra
 
+**实战讲解**　[12.04　宽列存储先画出查询，再确定 Cassandra 的复合主键](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#learn-d0205)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#try-d0205)
+
 Cassandra 采用分布式宽列模型，按查询设计表。分区键决定数据的分布，聚簇列控制同一分区内的排序，便于按范围取连续记录。
 
 **例子**　用 `PRIMARY KEY ((device, day), ts, seq)` 存传感器记录。给定设备和日期就能按时间段查询，序号区分同一时刻的多次采样。
@@ -77,6 +87,8 @@ Cassandra 采用分布式宽列模型，按查询设计表。分区键决定数�
 <a id="term-06"></a>
 
 ## 列式存储（Columnar Storage）
+
+**实战讲解**　[12.05　用 DuckDB 读 Parquet，区分列式文件和宽列表](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/05-columnar/README.md#learn-d0206)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/05-columnar/README.md#try-d0206)
 
 分析型列式存储把同一列的多个值放在一起。聚合只涉及少数列时，执行器能跳过大量无关字段，减少从磁盘读取的数据。
 
@@ -92,6 +104,8 @@ Cassandra 采用分布式宽列模型，按查询设计表。分区键决定数�
 
 ## 云原生与托管数据库（Cloud-native / Managed Database）
 
+**实战讲解**　[12.06　DynamoDB 用复合键取某人某日的订单，逐页读完](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#learn-d0207)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#try-d0207)
+
 云原生描述系统怎样利用云基础设施扩缩和容错，托管描述服务商承担哪些运维职责。两者可以同时成立，也可独立讨论。
 
 **例子**　使用托管的 DynamoDB 时，服务商管理底层服务器并复制数据，开发者仍要决定按什么键分布访问以及如何查询。
@@ -106,6 +120,8 @@ Cassandra 采用分布式宽列模型，按查询设计表。分区键决定数�
 
 ## Amazon DynamoDB
 
+**实战讲解**　[12.06　DynamoDB 用复合键取某人某日的订单，逐页读完](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#learn-d0208)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#try-d0208)
+
 DynamoDB 支持简单主键或由分区键和排序键组成的复合主键。对复合主键表发起 `Query` 时，要指定分区键的等值条件，还可限制排序键范围。
 
 **例子**　令分区键为客户编号，排序键为固定格式的日期和订单号。指定客户 A，再用 `begins_with` 匹配日期前缀，就能取该客户当日订单。
@@ -119,6 +135,8 @@ DynamoDB 支持简单主键或由分区键和排序键组成的复合主键。�
 <a id="term-09"></a>
 
 ## Google Cloud Firestore
+
+**实战讲解**　[12.07　Firestore 在一次原子提交中拦住旧版本写入](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/07-firestore/README.md#learn-d0209)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/07-firestore/README.md#try-d0209)
 
 Firestore 用集合组织文档，文档可包含字段和子集合。子集合中的每条记录有独立路径，适合持续增长的消息等内容。
 

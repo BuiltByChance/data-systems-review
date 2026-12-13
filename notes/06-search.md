@@ -8,6 +8,8 @@
 
 ## 搜索引擎（Search Engine）
 
+**实战讲解**　[13.02　从三条标题手算一次倒排索引](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/02-index/README.md#learn-d0601)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/02-index/README.md#try-d0601)
+
 全文检索通常先用分析器切分并规范化文本，再建立从词项到文档的倒排索引。查询时用适配的分析器得到词项，查找候选文档并计算相关性。
 
 **例子**　若两件商品标题都含 `Blue`，分析器将其转为小写，则词项 `blue` 会指向两个文档编号。检索时可直接利用这份对应关系。
@@ -21,6 +23,8 @@
 <a id="term-02"></a>
 
 ## Elasticsearch
+
+**实战讲解**　[13.03　Elasticsearch 把搜索框和筛选条件拆开](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/03-elastic/README.md#learn-d0602)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/03-elastic/README.md#try-d0602)
 
 Elasticsearch 的 `match` 会分析输入文本再查询，`term` 面向已经写入索引的精确词项。字段映射决定了原始内容会怎样进入索引。
 
@@ -36,6 +40,8 @@ Elasticsearch 的 `match` 会分析输入文本再查询，`term` 面向已经�
 
 ## Apache Solr
 
+**实战讲解**　[13.04　Solr 给搜索结果增加书架分类数](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/04-solr/README.md#learn-d0603)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/04-solr/README.md#try-d0603)
+
 Solr 的分面检索（Faceting）在查询匹配的文档范围内，按字段值等条件分类并统计各组数量，常用于结果页的筛选栏。
 
 **例子**　搜到 10 个杯子，按品牌字段分面，得到 A 品牌 6 个、B 品牌 4 个。再筛选现货后，分面计数会随结果范围改变。
@@ -49,6 +55,8 @@ Solr 的分面检索（Faceting）在查询匹配的文档范围内，按字段�
 <a id="term-04"></a>
 
 ## OpenSearch
+
+**实战讲解**　[13.05　OpenSearch 给已有标题增加精确匹配，并演练回滚](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/05-opensearch/README.md#learn-d0604)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/05-opensearch/README.md#try-d0604)
 
 OpenSearch 的 `bool` 查询组合多个条件。`must` 要求匹配并参与评分，`filter` 限制范围且不计分，`should` 可表达偏好或按设置要求满足一定项数。
 

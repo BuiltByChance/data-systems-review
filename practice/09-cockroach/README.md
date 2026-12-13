@@ -6,6 +6,14 @@
 
 **实测**　CockroachDB 25.4.1 单节点内存库、Psycopg 3。稳定制造 SERIALIZABLE 冲突，实际收到 SQLSTATE 40001 并整笔重试
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [requirements.txt](requirements.txt)
+- [retry.py](retry.py)
+
+</details>
+
 <a id="learn-d0304"></a>
 
 <details>
@@ -13,7 +21,7 @@
 
 **CockroachDB**　CockroachDB 在分布式键值存储上实现 SQL。使用可串行化隔离时，如果系统无法自行解决冲突，应用可能收到提示重试事务的 `SQLSTATE 40001`。
 
-[cockroachlabs.com · 1](https://www.cockroachlabs.com/docs/stable/architecture/overview)　·　[cockroachlabs.com · 2](https://www.cockroachlabs.com/docs/stable/transaction-retry-error-reference)
+[cockroachlabs.com · 1](https://www.cockroachlabs.com/docs/stable/architecture/overview)　·　[cockroachlabs.com · 2](https://www.cockroachlabs.com/docs/stable/transaction-retry-error-reference)　·　[独立练习](#try-d0304)
 
 </details>
 
@@ -21,7 +29,7 @@
 
 ## 从空库开始
 
-下载 [CockroachDB](https://www.cockroachlabs.com/docs/stable/install-cockroachdb.html) 并核对版本。在独立、无外部访问、只含假数据的 Linux 练习环境运行。`--insecure` 和 `sslmode=disable` 仅用于这次隔离实验，不可照搬到共享或生产环境。内存存储会在退出时丢失。
+下载 [CockroachDB](https://docs.cockroachlabs.com/docs/stable/install-cockroachdb-linux) 并核对版本。在独立、无外部访问、只含假数据的 Linux 练习环境运行。`--insecure` 和 `sslmode=disable` 仅用于这次隔离实验，不可照搬到共享或生产环境。内存存储会在退出时丢失。
 
 ```sh
 cockroach start-single-node --insecure \
@@ -107,6 +115,25 @@ with connect() as a, connect() as b:
 - 再将第一笔调用放到 B 开始之前，应得到空库存和一次尝试。完成后用 Ctrl+C 结束单节点。单节点只能验证 SQL 和重试逻辑，多副本选主、网络分区和故障恢复需要独立集群。
 
 [启动参数](https://www.cockroachlabs.com/docs/stable/cockroach-start-single-node) · [可重试错误](https://www.cockroachlabs.com/docs/stable/transaction-retry-error-reference) · [冲突样例](https://www.cockroachlabs.com/docs/stable/transaction-retry-error-example) · [Psycopg 客户端](https://www.cockroachlabs.com/docs/stable/build-a-python-app-with-cockroachdb-psycopg3)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-d0304"></a>
+
+### CockroachDB
+
+在 CockroachDB 中争抢最后一本书。把可以重试的数据库错误与正常售罄分开记录。
+
+<details>
+<summary>核对做法与结果</summary>
+
+对 SQLSTATE 40001 有界重跑完整事务，业务判断也重新执行。应有一个申请成功、另一个发现售罄、余量 0。外部通知移出会重试的回调，单节点只验证本地并发语义。
+
+[回看讲解](#learn-d0304)
+
+</details>
 
 ---
 

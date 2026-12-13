@@ -8,6 +8,8 @@
 
 ## Google 文件系统（GFS，Google File System）
 
+**实战讲解**　[15.01　读日志文件和查某个人的历史，各需要什么索引](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/01-models/README.md#learn-d0701)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/01-models/README.md#try-d0701)
+
 Google 的 GFS 论文描述了面向大文件的分布式存储。主节点管理元数据，文件切为大块，块服务器在多台机器保存副本来应对故障。
 
 **例子**　读取一段日志时，客户端先向主节点获取块标识和副本位置，再直接从相应块服务器传输文件内容。
@@ -21,6 +23,8 @@ Google 的 GFS 论文描述了面向大文件的分布式存储。主节点管�
 <a id="term-02"></a>
 
 ## MapReduce
+
+**实战讲解**　[15.02　Hadoop 用 HDFS 存日志，让 MapReduce 按用户汇总](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/02-hadoop/README.md#learn-d0702)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/02-hadoop/README.md#try-d0702)
 
 MapReduce 是批处理编程模型。Map 将输入转换为中间键值对，框架在 Shuffle 阶段把相同键的数据归组，Reduce 处理每组并生成结果。
 
@@ -36,6 +40,8 @@ MapReduce 是批处理编程模型。Map 将输入转换为中间键值对，框
 
 ## Google Bigtable
 
+**实战讲解**　[15.01　读日志文件和查某个人的历史，各需要什么索引](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/01-models/README.md#learn-d0703)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/01-models/README.md#try-d0703)
+
 原始 Bigtable 论文把数据表示为稀疏、有序的多维映射。行键、列标识和时间戳共同定位单元版本，相邻行键有利于连续范围读取。
 
 **例子**　以页面编号为行键，在同一内容列下写入两个采集时间的快照。保留两个版本时，查询可以区分上周和本周的页面内容。
@@ -50,6 +56,8 @@ MapReduce 是批处理编程模型。Map 将输入转换为中间键值对，框
 
 ## Apache Hadoop
 
+**实战讲解**　[15.02　Hadoop 用 HDFS 存日志，让 MapReduce 按用户汇总](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/02-hadoop/README.md#learn-d0704)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/02-hadoop/README.md#try-d0704)
+
 Hadoop 提供一组分布式基础组件。HDFS 负责存储文件，YARN 管理集群资源并调度作业，Hadoop MapReduce 负责并行批处理。
 
 **例子**　网站按天把日志写到 HDFS。夜间作业向 YARN 申请资源，由 MapReduce 任务读取日志、聚合访问量并把结果写回 HDFS。
@@ -63,6 +71,8 @@ Hadoop 提供一组分布式基础组件。HDFS 负责存储文件，YARN 管理
 <a id="term-05"></a>
 
 ## Apache HBase
+
+**实战讲解**　[15.03　HBase 用行键查连续两天，用版本查修正前的数值](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/03-hbase/README.md#learn-d0705)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/03-hbase/README.md#try-d0705)
 
 HBase 是受 Bigtable 启发的分布式宽列数据库，常用 HDFS 存储底层文件。行按行键字典序组织，连续的行键范围由不同 Region 管理。
 
