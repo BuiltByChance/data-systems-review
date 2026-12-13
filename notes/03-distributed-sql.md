@@ -8,7 +8,9 @@
 
 ## NewSQL 数据库与分布式 SQL（Distributed SQL）
 
-**实战讲解**　[12.08　TiDB 的两个 UPDATE 都成功，为什么只有一个 COMMIT 成功](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#learn-d0301)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#try-d0301)
+**第一次学**　[NewSQL 与分布式 SQL，为什么两张表能写在同一条查询里，却可能要经过多台机器](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/distributed-sql.md)
+
+**边做边看**　[12.08　TiDB 的两个 UPDATE 都成功，为什么只有一个 COMMIT 成功](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#learn-d0301)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#try-d0301)
 
 NewSQL 常指兼顾关系型事务与横向扩展的一类数据库。分布式 SQL 系统可以把数据分片到多台机器，通过 SQL 和事务层协调跨分片操作。
 
@@ -24,7 +26,9 @@ NewSQL 常指兼顾关系型事务与横向扩展的一类数据库。分布式 
 
 ## TiDB
 
-**实战讲解**　[12.08　TiDB 的两个 UPDATE 都成功，为什么只有一个 COMMIT 成功](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#learn-d0302)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#try-d0302)
+**第一次学**　[TiDB 把一条减库存的 SQL 追到 TiDB Server、TiKV 和 PD](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/tidb.md)
+
+**边做边看**　[12.08　TiDB 的两个 UPDATE 都成功，为什么只有一个 COMMIT 成功](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#learn-d0302)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#try-d0302)
 
 TiDB 采用计算与存储分离的架构。TiDB Server 解析并执行 SQL，TiKV 存储事务数据，PD 掌握分布信息并参与调度，TiFlash 可为分析查询提供列式副本。
 
@@ -40,7 +44,9 @@ TiDB 采用计算与存储分离的架构。TiDB Server 解析并执行 SQL，Ti
 
 ## 乐观事务（Optimistic Transaction）
 
-**实战讲解**　[12.08　TiDB 的两个 UPDATE 都成功，为什么只有一个 COMMIT 成功](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#learn-d0303)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#try-d0303)
+**第一次学**　[乐观事务，先试算，确认时发现别人改过就重新读](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/optimistic.md)
+
+**边做边看**　[12.08　TiDB 的两个 UPDATE 都成功，为什么只有一个 COMMIT 成功](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#learn-d0303)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/08-tidb/README.md#try-d0303)
 
 乐观事务允许先执行读写逻辑，再在提交阶段检查冲突。冲突较少时可以降低等待开销，冲突频繁时则可能浪费已经完成的计算。
 
@@ -56,7 +62,9 @@ TiDB 采用计算与存储分离的架构。TiDB Server 解析并执行 SQL，Ti
 
 ## CockroachDB
 
-**实战讲解**　[12.09　CockroachDB 让第二位借书人重读最后一份库存](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/09-cockroach/README.md#learn-d0304)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/09-cockroach/README.md#try-d0304)
+**第一次学**　[CockroachDB 从一次 40001 错误看懂为什么要重做整笔事务](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/cockroachdb.md)
+
+**边做边看**　[12.09　CockroachDB 让第二位借书人重读最后一份库存](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/09-cockroach/README.md#learn-d0304)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/09-cockroach/README.md#try-d0304)
 
 CockroachDB 在分布式键值存储上实现 SQL。使用可串行化隔离时，如果系统无法自行解决冲突，应用可能收到提示重试事务的 `SQLSTATE 40001`。
 

@@ -8,7 +8,9 @@
 
 ## 非关系型数据库（NoSQL）
 
-**实战讲解**　[12.03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#learn-d0201)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#try-d0201)
+**第一次学**　[非关系型数据库，先决定要用什么条件找回一笔订单](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/nosql.md)
+
+**边做边看**　[12.03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#learn-d0201)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#try-d0201)
 
 NoSQL 泛指采用键值、文档、宽列或图等模型的数据库。选型时先列出常用读写方式，再看数据如何定位、如何更新、哪些操作需要共同提交。
 
@@ -24,7 +26,9 @@ NoSQL 泛指采用键值、文档、宽列或图等模型的数据库。选型�
 
 ## 文档型数据库（Document Database）
 
-**实战讲解**　[12.03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#learn-d0202)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#try-d0202)
+**第一次学**　[文档型数据库，一张订单里应该放哪些东西](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/document-model.md)
+
+**边做边看**　[12.03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#learn-d0202)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#try-d0202)
 
 文档用命名字段组织一条记录，并允许嵌套对象和数组。经常一起读写、数量有上限的信息适合放在同一文档中。
 
@@ -40,7 +44,9 @@ NoSQL 泛指采用键值、文档、宽列或图等模型的数据库。选型�
 
 ## MongoDB
 
-**实战讲解**　[12.03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#learn-d0203)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#try-d0203)
+**第一次学**　[MongoDB 写入两张订单，查最近一张，再给已付款订单算总额](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/mongodb.md)
+
+**边做边看**　[12.03　MongoDB 把订单明细嵌入文档，验证付款状态只转移一次](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#learn-d0203)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/03-mongo/README.md#try-d0203)
 
 MongoDB 将 BSON 文档组织在集合中。单次写入对单份文档具有原子性，更新条件也可以用来约束并发修改。
 
@@ -56,7 +62,9 @@ MongoDB 将 BSON 文档组织在集合中。单次写入对单份文档具有原
 
 ## 宽列存储（Wide-column Store）
 
-**实战讲解**　[12.04　宽列存储先画出查询，再确定 Cassandra 的复合主键](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#learn-d0204)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#try-d0204)
+**第一次学**　[宽列存储，先找到买家当天的分区，再读最近两条](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/wide-column.md)
+
+**边做边看**　[12.04　宽列存储先画出查询，再确定 Cassandra 的复合主键](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#learn-d0204)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#try-d0204)
 
 宽列模型以行键或分区键组织大量相关记录。Bigtable 一类系统还把列按列族组织，稀疏行只需保存实际有值的单元。
 
@@ -72,7 +80,9 @@ MongoDB 将 BSON 文档组织在集合中。单次写入对单份文档具有原
 
 ## Apache Cassandra
 
-**实战讲解**　[12.04　宽列存储先画出查询，再确定 Cassandra 的复合主键](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#learn-d0205)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#try-d0205)
+**第一次学**　[Apache Cassandra 双层括号决定一次订单查询怎样进行](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/cassandra.md)
+
+**边做边看**　[12.04　宽列存储先画出查询，再确定 Cassandra 的复合主键](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#learn-d0205)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/04-cassandra/README.md#try-d0205)
 
 Cassandra 采用分布式宽列模型，按查询设计表。分区键决定数据的分布，聚簇列控制同一分区内的排序，便于按范围取连续记录。
 
@@ -88,7 +98,9 @@ Cassandra 采用分布式宽列模型，按查询设计表。分区键决定数�
 
 ## 列式存储（Columnar Storage）
 
-**实战讲解**　[12.05　用 DuckDB 读 Parquet，区分列式文件和宽列表](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/05-columnar/README.md#learn-d0206)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/05-columnar/README.md#try-d0206)
+**第一次学**　[列式存储，统计金额时能不能跳过几十万段商品描述](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/columnar.md)
+
+**边做边看**　[12.05　用 DuckDB 读 Parquet，区分列式文件和宽列表](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/05-columnar/README.md#learn-d0206)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/05-columnar/README.md#try-d0206)
 
 分析型列式存储把同一列的多个值放在一起。聚合只涉及少数列时，执行器能跳过大量无关字段，减少从磁盘读取的数据。
 
@@ -104,7 +116,9 @@ Cassandra 采用分布式宽列模型，按查询设计表。分区键决定数�
 
 ## 云原生与托管数据库（Cloud-native / Managed Database）
 
-**实战讲解**　[12.06　DynamoDB 用复合键取某人某日的订单，逐页读完](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#learn-d0207)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#try-d0207)
+**第一次学**　[托管数据库与云原生数据库，谁负责让一笔订单第二天还能查到](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/managed-db.md)
+
+**边做边看**　[12.06　DynamoDB 用复合键取某人某日的订单，逐页读完](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#learn-d0207)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#try-d0207)
 
 云原生描述系统怎样利用云基础设施扩缩和容错，托管描述服务商承担哪些运维职责。两者可以同时成立，也可独立讨论。
 
@@ -120,7 +134,9 @@ Cassandra 采用分布式宽列模型，按查询设计表。分区键决定数�
 
 ## Amazon DynamoDB
 
-**实战讲解**　[12.06　DynamoDB 用复合键取某人某日的订单，逐页读完](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#learn-d0208)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#try-d0208)
+**第一次学**　[Amazon DynamoDB 从搭配两个键，到一页页取完某天订单](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/dynamodb.md)
+
+**边做边看**　[12.06　DynamoDB 用复合键取某人某日的订单，逐页读完](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#learn-d0208)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/06-dynamodb/README.md#try-d0208)
 
 DynamoDB 支持简单主键或由分区键和排序键组成的复合主键。对复合主键表发起 `Query` 时，要指定分区键的等值条件，还可限制排序键范围。
 
@@ -136,7 +152,9 @@ DynamoDB 支持简单主键或由分区键和排序键组成的复合主键。�
 
 ## Google Cloud Firestore
 
-**实战讲解**　[12.07　Firestore 在一次原子提交中拦住旧版本写入](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/07-firestore/README.md#learn-d0209)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/07-firestore/README.md#try-d0209)
+**第一次学**　[Firestore 读取一个文档，再用它的版本保护最后一件库存](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/firestore.md)
+
+**边做边看**　[12.07　Firestore 在一次原子提交中拦住旧版本写入](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/07-firestore/README.md#learn-d0209)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/07-firestore/README.md#try-d0209)
 
 Firestore 用集合组织文档，文档可包含字段和子集合。子集合中的每条记录有独立路径，适合持续增长的消息等内容。
 

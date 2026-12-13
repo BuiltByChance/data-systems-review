@@ -8,7 +8,9 @@
 
 ## Apache Spark
 
-**实战讲解**　[15.04　Spark 用两份分区计算用户特征并复用中间结果](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#learn-d0801)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#try-d0801)
+**第一次学**　[Apache Spark 先用四个数字启动计算，再做七行日志的用户报告](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/learn/spark.md)
+
+**边做边看**　[15.04　Spark 用两份分区计算用户特征并复用中间结果](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#learn-d0801)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#try-d0801)
 
 Spark 是分布式计算引擎。应用可把数据分区交给多个执行进程处理，并用转换和行动操作组织计算，在重复使用同一批结果时选择持久化。
 
@@ -24,7 +26,9 @@ Spark 是分布式计算引擎。应用可把数据分区交给多个执行进�
 
 ## 弹性分布式数据集（RDD）
 
-**实战讲解**　[15.04　Spark 用两份分区计算用户特征并复用中间结果](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#learn-d0802)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#try-d0802)
+**第一次学**　[RDD 到底保存了什么，为什么写了 map 还看不到结果](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/learn/rdd.md)
+
+**边做边看**　[15.04　Spark 用两份分区计算用户特征并复用中间结果](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#learn-d0802)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/04-spark/README.md#try-d0802)
 
 RDD 是 Spark 中按分区组织、可并行处理的容错数据集合。转换操作惰性记录计算关系，行动操作才触发所需计算，丢失的分区可通过依赖关系重新计算。
 
@@ -40,7 +44,9 @@ RDD 是 Spark 中按分区组织、可并行处理的容错数据集合。转换
 
 ## 张量（Tensor）
 
-**实战讲解**　[15.05　TensorFlow 从三个用户的特征学回已知公式](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#learn-d0803)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#try-d0803)
+**第一次学**　[张量从一个数开始，亲手画出 3 行 2 列，再查一次形状错误](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/learn/tensor.md)
+
+**边做边看**　[15.05　TensorFlow 从三个用户的特征学回已知公式](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#learn-d0803)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#try-d0803)
 
 稠密张量是同一种数据类型的多维数组。秩表示轴的数量，形状列出各轴的长度。输入约定明确了每个轴表达的业务含义。
 
@@ -56,7 +62,9 @@ RDD 是 Spark 中按分区组织、可并行处理的容错数据集合。转换
 
 ## TensorFlow
 
-**实战讲解**　[15.05　TensorFlow 从三个用户的特征学回已知公式](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#learn-d0804)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#try-d0804)
+**第一次学**　[TensorFlow 从一次手算的纠错开始，让程序学回两个权重](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/learn/tensorflow.md)
+
+**边做边看**　[15.05　TensorFlow 从三个用户的特征学回已知公式](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#learn-d0804)　·　[独立练习与参考解法](https://github.com/BuiltByChance/bigdata-compute-practice/blob/main/practice/05-tensorflow/README.md#try-d0804)
 
 TensorFlow 支持张量计算与自动微分。训练时用 `tf.GradientTape` 记录涉及被跟踪变量的计算，随后求出损失对各变量的梯度，优化器再据此更新参数。
 

@@ -8,7 +8,9 @@
 
 ## 键值型存储（Key-value Store）
 
-**实战讲解**　[13.01　在 Redis 与 Memcached 复现一次旧价格回填](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#learn-d0401)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#try-d0401)
+**第一次学**　[键值型存储，给一份价格取个能找回来的名字](https://github.com/BuiltByChance/cache-search-practice/blob/main/learn/key-value.md)
+
+**边做边看**　[13.01　在 Redis 与 Memcached 复现一次旧价格回填](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#learn-d0401)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#try-d0401)
 
 系统通过唯一键直接定位一个值。值可以是序列化的内容，也可以是引擎支持的数据结构。常用读取条件决定键中应该放哪些信息。
 
@@ -24,7 +26,9 @@
 
 ## 缓存（Caching）
 
-**实战讲解**　[13.01　在 Redis 与 Memcached 复现一次旧价格回填](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#learn-d0402)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#try-d0402)
+**第一次学**　[缓存能少查几次数据库，为什么命中时反而可能拿错价格](https://github.com/BuiltByChance/cache-search-practice/blob/main/learn/caching.md)
+
+**边做边看**　[13.01　在 Redis 与 Memcached 复现一次旧价格回填](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#learn-d0402)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#try-d0402)
 
 缓存把重复访问且可重建的结果保存在读取成本更低的位置。命中率表示从缓存直接得到结果的请求占比，过期和淘汰会引发重新加载。
 
@@ -40,7 +44,9 @@
 
 ## 旁路缓存（Cache-Aside）
 
-**实战讲解**　[13.01　在 Redis 与 Memcached 复现一次旧价格回填](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#learn-d0403)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#try-d0403)
+**第一次学**　[旁路缓存，为什么数据库改完、缓存也删了，还是能看到旧价格](https://github.com/BuiltByChance/cache-search-practice/blob/main/learn/cache-aside.md)
+
+**边做边看**　[13.01　在 Redis 与 Memcached 复现一次旧价格回填](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#learn-d0403)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#try-d0403)
 
 由应用先查缓存，未命中时从数据源读取并回填。写入时常先提交数据库更新，再删除对应缓存，让后续请求按需加载。
 
@@ -56,7 +62,9 @@
 
 ## Redis
 
-**实战讲解**　[13.01　在 Redis 与 Memcached 复现一次旧价格回填](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#learn-d0404)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#try-d0404)
+**第一次学**　[Redis 从四条命令到只允许第一位领取，再做一张排行榜](https://github.com/BuiltByChance/cache-search-practice/blob/main/learn/redis.md)
+
+**边做边看**　[13.01　在 Redis 与 Memcached 复现一次旧价格回填](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#learn-d0404)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#try-d0404)
 
 Redis 是以内存为主的数据结构存储，可以缓存结果，也可以通过有序集合等结构直接维护业务数据。有序集合里的成员唯一，按分值排序。
 
@@ -72,7 +80,9 @@ Redis 是以内存为主的数据结构存储，可以缓存结果，也可以�
 
 ## Memcached
 
-**实战讲解**　[13.01　在 Redis 与 Memcached 复现一次旧价格回填](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#learn-d0405)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#try-d0405)
+**第一次学**　[Memcached 用一张版本标记拒绝过期的加价](https://github.com/BuiltByChance/cache-search-practice/blob/main/learn/memcached.md)
+
+**边做边看**　[13.01　在 Redis 与 Memcached 复现一次旧价格回填](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#learn-d0405)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/01-cache/README.md#try-d0405)
 
 Memcached 在内存中按键保存小块数据，适合缓存查询结果和渲染片段。应用负责把对象编码为值，并在未命中时重新生成。
 

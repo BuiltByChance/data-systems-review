@@ -8,7 +8,9 @@
 
 ## 数据库（Database）与数据库管理系统（DBMS）
 
-**实战讲解**　[12.01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#learn-d0101)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#try-d0101)
+**第一次学**　[数据库和数据库管理系统有什么区别，关掉程序以后数据去哪了](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/database.md)
+
+**边做边看**　[12.01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#learn-d0101)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#try-d0101)
 
 数据库是一组有组织的数据。数据库管理系统是提供读写、并发控制与恢复等能力的软件，一个实例可以管理多个数据库。
 
@@ -24,7 +26,9 @@
 
 ## 关系型数据库（Relational Database）
 
-**实战讲解**　[12.01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#learn-d0102)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#try-d0102)
+**第一次学**　[关系型数据库为什么要分商品表和订单表，一张大表哪里会出错](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/relational.md)
+
+**边做边看**　[12.01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#learn-d0102)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#try-d0102)
 
 关系模型用表表达同一类事实。主键区分记录，外键约束表间的引用，查询时可通过连接把相关记录组合起来。
 
@@ -40,7 +44,9 @@
 
 ## 结构化查询语言（SQL）
 
-**实战讲解**　[12.01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#learn-d0103)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#try-d0103)
+**第一次学**　[SQL 从列出订单开始，一步一步算出没有销量的商品](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/sql.md)
+
+**边做边看**　[12.01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#learn-d0103)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#try-d0103)
 
 SQL 用声明式语句定义、查询和修改数据。聚合查询先用 `WHERE` 筛原始行，再按 `GROUP BY` 分组，最后用 `HAVING` 筛组。
 
@@ -56,7 +62,9 @@ SQL 用声明式语句定义、查询和修改数据。聚合查询先用 `WHERE
 
 ## 事务（Transaction）
 
-**实战讲解**　[12.01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#learn-d0104)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#try-d0104)
+**第一次学**　[事务让扣库存和写订单一起成功，也能一起撤回](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/transactions.md)
+
+**边做边看**　[12.01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#learn-d0104)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#try-d0104)
 
 事务把相关操作划定为一次提交或回滚的工作单元。原子性保证这些更改共同生效或全部放弃，隔离级别决定并发事务之间能看到哪些变化。
 
@@ -72,7 +80,9 @@ SQL 用声明式语句定义、查询和修改数据。聚合查询先用 `WHERE
 
 ## PostgreSQL
 
-**实战讲解**　[12.01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#learn-d0105)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#try-d0105)
+**第一次学**　[PostgreSQL 从连上本机到查出每个渠道卖了多少](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/postgresql.md)
+
+**边做边看**　[12.01　PostgreSQL 建一份账，解释销量、收入与库存为什么不同](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#learn-d0105)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/01-postgres/README.md#try-d0105)
 
 PostgreSQL 在关系表中支持结构化列和 JSON 类型。`jsonb` 保存解析后的结构，既能按路径读取字段，也能为合适的查询建立索引。
 
@@ -88,7 +98,9 @@ PostgreSQL 在关系表中支持结构化列和 JSON 类型。`jsonb` 保存解�
 
 ## MySQL 与 InnoDB
 
-**实战讲解**　[12.02　MySQL 与 MariaDB 先对照事务，再对照写入方言](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/02-innodb/README.md#learn-d0106)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/02-innodb/README.md#try-d0106)
+**第一次学**　[MySQL 与 InnoDB，做一笔能部分撤回的出库单](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/mysql-innodb.md)
+
+**边做边看**　[12.02　MySQL 与 MariaDB 先对照事务，再对照写入方言](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/02-innodb/README.md#learn-d0106)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/02-innodb/README.md#try-d0106)
 
 MySQL 的 InnoDB 引擎支持事务。新连接默认开启自动提交，未显式开启事务时，每条成功的语句各自提交。
 
@@ -104,7 +116,9 @@ MySQL 的 InnoDB 引擎支持事务。新连接默认开启自动提交，未显
 
 ## MariaDB
 
-**实战讲解**　[12.02　MySQL 与 MariaDB 先对照事务，再对照写入方言](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/02-innodb/README.md#learn-d0107)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/02-innodb/README.md#try-d0107)
+**第一次学**　[MariaDB 把三条销售记录合成两行，再识别重复上报](https://github.com/BuiltByChance/data-systems-review/blob/main/learn/mariadb.md)
+
+**边做边看**　[12.02　MySQL 与 MariaDB 先对照事务，再对照写入方言](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/02-innodb/README.md#learn-d0107)　·　[独立练习与参考解法](https://github.com/BuiltByChance/data-systems-review/blob/main/practice/02-innodb/README.md#try-d0107)
 
 MariaDB 是源自 MySQL 的关系型数据库。它支持在插入触发主键或唯一键冲突时改为更新已存在的行，这种写法常用于维护汇总表。
 

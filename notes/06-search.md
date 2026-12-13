@@ -8,7 +8,9 @@
 
 ## 搜索引擎（Search Engine）
 
-**实战讲解**　[13.02　从三条标题手算一次倒排索引](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/02-index/README.md#learn-d0601)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/02-index/README.md#try-d0601)
+**第一次学**　[搜索引擎怎样从三个书名里找出一句完整短语](https://github.com/BuiltByChance/cache-search-practice/blob/main/learn/search-engine.md)
+
+**边做边看**　[13.02　从三条标题手算一次倒排索引](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/02-index/README.md#learn-d0601)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/02-index/README.md#try-d0601)
 
 全文检索通常先用分析器切分并规范化文本，再建立从词项到文档的倒排索引。查询时用适配的分析器得到词项，查找候选文档并计算相关性。
 
@@ -24,7 +26,9 @@
 
 ## Elasticsearch
 
-**实战讲解**　[13.03　Elasticsearch 把搜索框和筛选条件拆开](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/03-elastic/README.md#learn-d0602)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/03-elastic/README.md#try-d0602)
+**第一次学**　[Elasticsearch 搜标题、查编号、卡价格上限，三件事为什么用三种写法](https://github.com/BuiltByChance/cache-search-practice/blob/main/learn/elasticsearch.md)
+
+**边做边看**　[13.03　Elasticsearch 把搜索框和筛选条件拆开](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/03-elastic/README.md#learn-d0602)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/03-elastic/README.md#try-d0602)
 
 Elasticsearch 的 `match` 会分析输入文本再查询，`term` 面向已经写入索引的精确词项。字段映射决定了原始内容会怎样进入索引。
 
@@ -40,7 +44,9 @@ Elasticsearch 的 `match` 会分析输入文本再查询，`term` 面向已经�
 
 ## Apache Solr
 
-**实战讲解**　[13.04　Solr 给搜索结果增加书架分类数](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/04-solr/README.md#learn-d0603)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/04-solr/README.md#try-d0603)
+**第一次学**　[Apache Solr 列表只显示一本，为什么旁边两个分类各有一本](https://github.com/BuiltByChance/cache-search-practice/blob/main/learn/solr.md)
+
+**边做边看**　[13.04　Solr 给搜索结果增加书架分类数](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/04-solr/README.md#learn-d0603)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/04-solr/README.md#try-d0603)
 
 Solr 的分面检索（Faceting）在查询匹配的文档范围内，按字段值等条件分类并统计各组数量，常用于结果页的筛选栏。
 
@@ -56,7 +62,9 @@ Solr 的分面检索（Faceting）在查询匹配的文档范围内，按字段�
 
 ## OpenSearch
 
-**实战讲解**　[13.05　OpenSearch 给已有标题增加精确匹配，并演练回滚](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/05-opensearch/README.md#learn-d0604)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/05-opensearch/README.md#try-d0604)
+**第一次学**　[OpenSearch 给旧书库增加书名精确查找，切换后还可以切回来](https://github.com/BuiltByChance/cache-search-practice/blob/main/learn/opensearch.md)
+
+**边做边看**　[13.05　OpenSearch 给已有标题增加精确匹配，并演练回滚](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/05-opensearch/README.md#learn-d0604)　·　[独立练习与参考解法](https://github.com/BuiltByChance/cache-search-practice/blob/main/practice/05-opensearch/README.md#try-d0604)
 
 OpenSearch 的 `bool` 查询组合多个条件。`must` 要求匹配并参与评分，`filter` 限制范围且不计分，`should` 可表达偏好或按设置要求满足一定项数。
 

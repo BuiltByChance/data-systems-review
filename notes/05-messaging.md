@@ -8,7 +8,9 @@
 
 ## 消息队列（Message Queue）
 
-**实战讲解**　[14.01　RabbitMQ 在记账之后、确认之前断开](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/01-rabbitmq/README.md#learn-d0501)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/01-rabbitmq/README.md#try-d0501)
+**第一次学**　[消息队列，先让收银台把一件待办交给记账员](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/learn/message-queue.md)
+
+**边做边看**　[14.01　RabbitMQ 在记账之后、确认之前断开](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/01-rabbitmq/README.md#learn-d0501)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/01-rabbitmq/README.md#try-d0501)
 
 生产者把任务交给队列，消费者按处理能力领取任务。多个消费者竞争同一队列时，一次投递通常由其中一个处理，从而让任务并行执行。
 
@@ -24,7 +26,9 @@
 
 ## 事件流（Event Streaming）
 
-**实战讲解**　[14.02　Kafka 按订单键分区，提交到哪里就从哪里接着读](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/02-kafka/README.md#learn-d0502)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/02-kafka/README.md#try-d0502)
+**第一次学**　[事件流，计费已经读完了，审计为什么还能从头看](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/learn/event-stream.md)
+
+**边做边看**　[14.02　Kafka 按订单键分区，提交到哪里就从哪里接着读](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/02-kafka/README.md#learn-d0502)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/02-kafka/README.md#try-d0502)
 
 事件记录已经发生的事实。以 Kafka 为例，事件按主题分区追加保存，读者可以各自维护读取位置，并在保留范围内重读。
 
@@ -40,7 +44,9 @@
 
 ## RabbitMQ
 
-**实战讲解**　[14.01　RabbitMQ 在记账之后、确认之前断开](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/01-rabbitmq/README.md#learn-d0503)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/01-rabbitmq/README.md#try-d0503)
+**第一次学**　[RabbitMQ 让同一条付款消息投递两次，账上仍只有 2300 分](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/learn/rabbitmq.md)
+
+**边做边看**　[14.01　RabbitMQ 在记账之后、确认之前断开](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/01-rabbitmq/README.md#learn-d0503)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/01-rabbitmq/README.md#try-d0503)
 
 RabbitMQ 将发布方确认与消费方确认分开。前者报告代理对发布的处理，后者告诉代理一条投递已由消费者处理，可以结束跟踪。
 
@@ -56,7 +62,9 @@ RabbitMQ 将发布方确认与消费方确认分开。前者报告代理对发�
 
 ## Apache Kafka
 
-**实战讲解**　[14.02　Kafka 按订单键分区，提交到哪里就从哪里接着读](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/02-kafka/README.md#learn-d0504)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/02-kafka/README.md#try-d0504)
+**第一次学**　[Apache Kafka 读取过三条订单事件，重启后怎样恰好再读一条](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/learn/kafka.md)
+
+**边做边看**　[14.02　Kafka 按订单键分区，提交到哪里就从哪里接着读](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/02-kafka/README.md#learn-d0504)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/02-kafka/README.md#try-d0504)
 
 Kafka 将主题划成多个分区，分区内记录有顺序和偏移量。普通消费者组把分区分配给组内成员，各组可以单独提交读取进度。
 
@@ -72,7 +80,9 @@ Kafka 将主题划成多个分区，分区内记录有顺序和偏移量。普�
 
 ## Apache ActiveMQ（Classic）
 
-**实战讲解**　[14.03　ActiveMQ Classic 让同一条 JMS 消息经历回滚与确认](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/03-activemq/README.md#learn-d0505)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/03-activemq/README.md#try-d0505)
+**第一次学**　[ActiveMQ Classic 把发送、撤回消费、确认消费分成三笔事务](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/learn/activemq-classic.md)
+
+**边做边看**　[14.03　ActiveMQ Classic 让同一条 JMS 消息经历回滚与确认](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/03-activemq/README.md#learn-d0505)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/03-activemq/README.md#try-d0505)
 
 ActiveMQ Classic 在 JMS 模型下提供队列和主题。队列把任务分配给竞争的消费者，主题让相互独立的订阅者各自收到感兴趣的消息。
 
@@ -88,7 +98,9 @@ ActiveMQ Classic 在 JMS 模型下提供队列和主题。队列把任务分配�
 
 ## Apache RocketMQ
 
-**实战讲解**　[14.04　RocketMQ 让记账组只收到 Paid 标签](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/04-rocketmq/README.md#learn-d0506)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/04-rocketmq/README.md#try-d0506)
+**第一次学**　[Apache RocketMQ 发两类订单消息，让记账程序只拿到已付款](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/learn/rocketmq.md)
+
+**边做边看**　[14.04　RocketMQ 让记账组只收到 Paid 标签](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/04-rocketmq/README.md#learn-d0506)　·　[独立练习与参考解法](https://github.com/BuiltByChance/messaging-streams-practice/blob/main/practice/04-rocketmq/README.md#try-d0506)
 
 RocketMQ 的顺序消息通过消息组划定先进先出的范围。生产端要保证同一生产者按顺序发送，消费端也要按序处理，才能保留业务顺序。
 

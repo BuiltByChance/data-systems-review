@@ -1,8 +1,16 @@
 # 关系型、文档型与分布式数据库 · 从头学
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
 
 先在纸上写两条订单。选择如何保存、如何查、哪些错误必须阻止，再去不同数据库里验证。
+
+## 先完成一件小事　从一张表到一笔交易
+
+[表、行、键、查询和聚合](basics/sql.md) → [数据库](database.md) → [关系型数据库](relational.md) → [结构化查询语言](sql.md) → [事务](transactions.md)
+
+保存、查询、改动再撤销。核对一次失败会不会只留下半笔记录。
+
+## 逐篇学习
 
 第一次读代码，先按 [基础课目录](basics/README.md) 选择要补的写法。每篇开头给出本篇会用到的基础。遇到长程序先跟一组明确输入，看执行到哪一行时结果发生变化。
 
@@ -31,4 +39,4 @@
 
 ---
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)

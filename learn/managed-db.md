@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/06-dynamodb/README.md)　·　[独立练习](../practice/06-dynamodb/README.md#try-d0207)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[保存、修改和重新打开第一个网页](basics/files.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[保存、修改和重新打开第一个网页](basics/files.md)
 
 **需要时回看**　[数据库](database.md)　·　[非关系型数据库](nosql.md)
 
